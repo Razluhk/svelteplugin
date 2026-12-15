@@ -64,7 +64,7 @@ A UDL has one set of rules for the whole file. Markup, `<script>` and `<style>` 
 - Words such as `this`, `class` or `for` are colored in plain text as well. For that reason TypeScript words that are common in page text (`type`, `number`, `string`, `public`) are left out.
 - `<` no longer ends a word. A tag that touches the text before it (`Item<span>`) is not colored, and neither is a comparison without spaces (`a<b`).
 - A store whose name starts like `$state`, `$derived`, `$props` or `$bindable` (`$stateful`) gets the rune color.
-- Braces in script code do not fold, only the Svelte blocks do.
+- Braces in script code do not fold, only the Svelte blocks do. Block comments do not fold either, and the menu command Block Comment has no effect (the line comment command works).
 - An opening brace that touches the next word (`{count}`) is not colored, the closing one is.
 - `//` starts a comment everywhere, also in a URL that is not inside quotes.
 - An apostrophe in plain text colors the rest of the line as a string.

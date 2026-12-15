@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.3.1] - 2026-12-15
+
+### Fixed
+- Fold markers sat one line too low in files with LF line ends, below any block comment (`<!-- -->` or `/* */`) that closed at the end of a line. Notepad++ counts such a line twice. The block comments are now defined as delimiters with the comment style, which avoids that
+
+### Changed
+- As a result the menu command Block Comment has no effect in Svelte files, and block comments over several lines no longer fold. Line comments (`//`) are unchanged
+
 ## [0.3.0] - 2026-12-15
 
 ### Changed

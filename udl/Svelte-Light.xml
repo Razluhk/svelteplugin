@@ -5,7 +5,7 @@
             <Prefix Keywords1="yes" Keywords2="no" Keywords3="no" Keywords4="no" Keywords5="yes" Keywords6="no" Keywords7="yes" Keywords8="yes" />
         </Settings>
         <KeywordLists>
-            <Keywords name="Comments">00// 01 02 03/* 03&lt;!-- 04*/ 04--&gt;</Keywords>
+            <Keywords name="Comments">00// 01 02 03 04</Keywords>
             <Keywords name="Numbers, prefix1"></Keywords>
             <Keywords name="Numbers, prefix2">0x 0X 0b 0B 0o 0O</Keywords>
             <Keywords name="Numbers, extras1">A B C D E F a b c d e f _</Keywords>
@@ -32,7 +32,7 @@
             <Keywords name="Keywords6">onclick onchange oninput onsubmit onkeydown onkeyup onfocus onblur onmouseenter onmouseleave onmousedown onmouseup onscroll onload onerror</Keywords>
             <Keywords name="Keywords7">&lt;</Keywords>
             <Keywords name="Keywords8">color: background: background-color: border: padding: margin: width: height: display: flex: grid: position: top: left: right: bottom: font-size: font-family: font-weight: text-align: line-height: opacity: transform: transition: animation: z-index: overflow: cursor:</Keywords>
-            <Keywords name="Delimiters">00&quot; 01\ 02&quot; 03&apos; 04\ 05((&apos; EOL)) 06` 07\ 08` 09&lt;/script 09&lt;/style 10 11((&gt; EOL)) 11((&gt; EOL)) 12&lt;/svelte: 13 14((&gt; EOL)) 15&lt;/ 16 17((&gt; EOL)) 18 19 20 21 22 23</Keywords>
+            <Keywords name="Delimiters">00&quot; 01\ 02&quot; 03&apos; 04\ 05((&apos; EOL)) 06` 07\ 08` 09&lt;/script 09&lt;/style 10 11((&gt; EOL)) 11((&gt; EOL)) 12&lt;/svelte: 13 14((&gt; EOL)) 15&lt;/ 16 17((&gt; EOL)) 18&lt;!-- 19 20--&gt; 21/* 22 23*/</Keywords>
         </KeywordLists>
         <Styles>
             <WordsStyle name="DEFAULT" fgColor="000000" colorStyle="1" fontStyle="0" nesting="0" />
@@ -57,8 +57,8 @@
             <WordsStyle name="DELIMITERS4" fgColor="267F99" colorStyle="1" fontStyle="1" nesting="0" />
             <WordsStyle name="DELIMITERS5" fgColor="001080" colorStyle="1" fontStyle="0" nesting="0" />
             <WordsStyle name="DELIMITERS6" fgColor="0000FF" colorStyle="1" fontStyle="0" nesting="0" />
-            <WordsStyle name="DELIMITERS7" fgColor="000000" colorStyle="1" fontStyle="0" nesting="0" />
-            <WordsStyle name="DELIMITERS8" fgColor="000000" colorStyle="1" fontStyle="0" nesting="0" />
+            <WordsStyle name="DELIMITERS7" fgColor="008000" colorStyle="1" fontStyle="2" nesting="0" />
+            <WordsStyle name="DELIMITERS8" fgColor="008000" colorStyle="1" fontStyle="2" nesting="0" />
         </Styles>
     </UserLang>
 </NotepadPlus>
