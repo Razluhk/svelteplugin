@@ -5,15 +5,15 @@
             <Prefix Keywords1="yes" Keywords2="no" Keywords3="no" Keywords4="no" Keywords5="yes" Keywords6="no" Keywords7="yes" Keywords8="yes" />
         </Settings>
         <KeywordLists>
-            <Keywords name="Comments">00// 01 02 03 04</Keywords>
-            <Keywords name="Numbers, prefix1"></Keywords>
+            <Keywords name="Comments">00// 01 02 03 04&lt;/</Keywords>
+            <Keywords name="Numbers, prefix1">$</Keywords>
             <Keywords name="Numbers, prefix2">0x 0X 0b 0B 0o 0O</Keywords>
             <Keywords name="Numbers, extras1">A B C D E F a b c d e f _</Keywords>
             <Keywords name="Numbers, extras2"></Keywords>
             <Keywords name="Numbers, suffix1">n L</Keywords>
-            <Keywords name="Numbers, suffix2">px rem em vh vw vmin vmax ch pt ms s deg fr</Keywords>
+            <Keywords name="Numbers, suffix2">px rem em vh vw vmin vmax dvh dvw svh svw lvh lvw cqw cqh cqi cqb ch lh rlh ex cm mm in pc pt ms s deg rad turn fr</Keywords>
             <Keywords name="Numbers, range">.eE+-</Keywords>
-            <Keywords name="Operators1">= + - * / % &amp; | ^ ~ ! ? , ; ( ) [ ] } &gt;</Keywords>
+            <Keywords name="Operators1">= + - * / % &amp; | ^ ~ ! ? , ; ( ) [ ] } &gt; ://</Keywords>
             <Keywords name="Operators2">=&gt; === !== == != &lt;= &gt;= &amp;&amp; || ?? ?. ++ -- += -= *= /= %= **= &amp;&amp;= ||= ??= ... ** : { &lt;</Keywords>
             <Keywords name="Folders in code1, open">{#if {#each {#await {#key {#snippet</Keywords>
             <Keywords name="Folders in code1, middle">{:else {:then {:catch</Keywords>
@@ -27,8 +27,8 @@
             <Keywords name="Keywords1">$state $derived $props $bindable</Keywords>
             <Keywords name="Keywords2">{@render {@html {@const {@debug {@attach :global $effect $effect.pre $effect.tracking $effect.root $inspect $host</Keywords>
             <Keywords name="Keywords3">var let const function return if else for while do switch case break continue default new delete typeof instanceof void in of class extends super this import export from as async await yield try catch finally throw static get set null undefined true false default: interface enum implements readonly declare satisfies keyof namespace</Keywords>
-            <Keywords name="Keywords4">script style template module lang context &lt;script &lt;style</Keywords>
-            <Keywords name="Keywords5">bind: on: use: transition: in: out: animate: class: style: svelte: &lt;svelte: $</Keywords>
+            <Keywords name="Keywords4">module lang &lt;script &lt;style</Keywords>
+            <Keywords name="Keywords5">bind: on: use: transition: in: out: animate: class: style: let: svelte: &lt;svelte: $</Keywords>
             <Keywords name="Keywords6">onclick onchange oninput onsubmit onkeydown onkeyup onfocus onblur onmouseenter onmouseleave onmousedown onmouseup onscroll onload onerror</Keywords>
             <Keywords name="Keywords7">&lt;</Keywords>
             <Keywords name="Keywords8">color: background: background-color: border: padding: margin: width: height: display: flex: grid: position: top: left: right: bottom: font-size: font-family: font-weight: text-align: line-height: opacity: transform: transition: animation: z-index: overflow: cursor:</Keywords>

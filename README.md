@@ -15,7 +15,7 @@ This is a User Defined Language (UDL): two XML files plus an autocomplete file, 
 - Block syntax, highlighted and foldable: `{#if}` / `{:else}` / `{/if}`, `{#each}`, `{#await}`, `{#key}`, `{#snippet}`
 - Special tags: `{@render}`, `{@html}`, `{@const}`, `{@debug}`, `{@attach}`
 - Svelte elements such as `<svelte:head>` and `<svelte:window>`, and `:global` in styles
-- Directives with any name: `bind:`, `on:`, `use:`, `transition:`, `in:`, `out:`, `animate:`, `class:`, `style:`
+- Directives with any name: `bind:`, `on:`, `use:`, `transition:`, `in:`, `out:`, `animate:`, `class:`, `style:`, `let:`
 - Tags and components: whatever follows a `<` is a tag (`<div>`, `<Counter>`), so a variable named `form` or `label` stays plain
 - Comments (`//`, `/* */`, `<!-- -->`), strings, numbers (also with CSS units), JavaScript keywords, a few TypeScript keywords (`interface`, `enum`, `readonly`, `satisfies`, ...) and CSS properties
 - Autocomplete file: call tips for the runes, completion for directives, event attributes and keywords
@@ -66,8 +66,10 @@ A UDL has one set of rules for the whole file. Markup, `<script>` and `<style>` 
 - A store whose name starts like `$state`, `$derived`, `$props` or `$bindable` (`$stateful`) gets the rune color.
 - Braces in script code do not fold, only the Svelte blocks do. Block comments do not fold either, and the menu command Block Comment has no effect (the line comment command works).
 - An opening brace that touches the next word (`{count}`) is not colored, the closing one is.
-- `//` starts a comment everywhere, also in a URL that is not inside quotes.
-- An apostrophe in plain text colors the rest of the line as a string.
+- `//` starts a comment everywhere, also in a URL without a scheme (`//cdn.example.com/x`) that is not inside quotes.
+- An apostrophe in plain text colors the rest of the line as a string. A regular expression that contains a quote (`/['"]/`) starts a string as well.
+- A word that ends in a colon is matched against the directives and the CSS properties wherever it stands: an object key such as `class:` or `color:` in script gets that color, and `transition:` in a style block gets the color of the directives.
+- Numbers with separators (`1_000_000`) are not colored.
 - CSS gets basic coloring only: properties are recognized, selectors such as `button:disabled` and names with a hyphen are not.
 - Autocomplete offers the runes only if `$` counts as a word character (Settings > Preferences > Delimiter). The call tips work without that.
 

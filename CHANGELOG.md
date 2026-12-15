@@ -6,6 +6,14 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 - Fold markers sat one line too low in files with LF line ends, below any block comment (`<!-- -->` or `/* */`) that closed at the end of a line. Notepad++ counts such a line twice. The block comments are now defined as delimiters with the comment style, which avoids that
+- A URL outside of quotes (`https://svelte.dev` in text, `url(https://...)` in CSS) no longer turns the rest of the line into a comment
+- A number directly in front of a closing tag (`<td>5</td>`) is colored again, which was lost in 0.3.0
+- A price such as `$5.00` in text is colored as a number instead of as a store
+- `grid-template-columns`, a `style="..."` attribute and the words `script`, `style` and `template` in text no longer get the color of the script tag. `context` is no longer colored either, because it is a common variable name (`lang` and `module` still are)
+
+### Added
+- More CSS units for numbers: viewport units (`dvh`, `svh`, `lvw`, ...), container units (`cqw`, `cqh`, ...), `cm`, `mm`, `in`, `pc`, `lh`, `rlh`, `ex`, `rad` and `turn`
+- The `let:` directive
 
 ### Changed
 - As a result the menu command Block Comment has no effect in Svelte files, and block comments over several lines no longer fold. Line comments (`//`) are unchanged
