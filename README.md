@@ -19,8 +19,8 @@ Syntax highlighting + autocomplete for **Svelte 5** files (`.svelte`) in Notepad
 ### Easy way (Windows PowerShell)
 
 ```powershell
-git clone https://github.com/<you>/notepad-svelte-support
-cd notepad-svelte-support
+git clone https://github.com/Razluhk/svelteplugin
+cd svelteplugin
 .\scripts\install.ps1                # Dark theme (default)
 .\scripts\install.ps1 -Theme Light   # Light theme
 ```
