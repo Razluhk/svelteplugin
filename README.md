@@ -9,8 +9,9 @@ This is a User Defined Language (UDL): two XML files plus an autocomplete file, 
 - Runes: `$state`, `$derived`, `$effect`, `$props`, `$bindable`, `$inspect`, `$host` and their variants (`$state.raw`, `$derived.by`, ...)
 - Block syntax, highlighted and foldable: `{#if}` / `{:else}` / `{/if}`, `{#each}`, `{#await}`, `{#key}`, `{#snippet}`
 - Special tags: `{@render}`, `{@html}`, `{@const}`, `{@debug}`, `{@attach}`
+- Svelte elements such as `<svelte:head>` and `<svelte:window>`, and `:global` in styles
 - Directives with any name: `bind:`, `on:`, `use:`, `transition:`, `in:`, `out:`, `animate:`, `class:`, `style:`
-- Comments (`//`, `/* */`, `<!-- -->`), strings, numbers, JavaScript keywords, common HTML tags and CSS properties
+- Comments (`//`, `/* */`, `<!-- -->`), strings, numbers (also with CSS units), JavaScript keywords, common HTML tags and CSS properties
 - Autocomplete file: call tips for the runes, completion for directives, event attributes and keywords
 - A dark and a light variant. With both installed, Notepad++ uses the dark one in dark mode and the light one otherwise
 
@@ -56,6 +57,7 @@ A UDL has one set of rules for the whole file. Markup, `<script>` and `<style>` 
 
 - Words such as `this`, `class` or `line` are colored in plain text as well.
 - Braces in script code do not fold, only the Svelte blocks do.
+- An opening brace that touches the next word (`{count}`) is not colored, the closing one is.
 - `//` starts a comment everywhere, also in a URL that is not inside quotes.
 - An apostrophe in plain text colors the rest of the line as a string.
 - CSS gets basic coloring only: properties are recognized, selectors such as `button:disabled` and names with a hyphen are not.

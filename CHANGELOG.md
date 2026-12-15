@@ -14,6 +14,7 @@ All notable changes to this project will be documented in this file.
 - The dark and the light variant now share the same word lists
 - A single-quoted string ends at the line end at the latest, so an apostrophe in plain text no longer colors the following lines
 - CSS properties are matched by prefix, so `color:red` without a space is recognized
+- A closing brace ends a word again, so numbers and keywords right before it are recognized (`{#if count > 10}`, `{done === true}`)
 - `scripts/validate.sh` no longer crashes on a Windows console (it printed emoji) and keeps its LF line endings on checkout
 - Docs: corrected the autocomplete folder, removed steps that pointed to settings Notepad++ does not have, fixed dead links in the roadmap
 
@@ -27,6 +28,8 @@ All notable changes to this project will be documented in this file.
 - The samples use English texts
 
 ### Added
+- Svelte elements (`<svelte:head>`, `<svelte:window>`, `<svelte:boundary>`, ...) and `:global` are highlighted
+- Numbers with a CSS unit (`4px`, `0.5rem`, `200ms`, `90deg`, `1fr`) are highlighted as numbers
 - `scripts/install.cmd` for machines where PowerShell does not run script files by default
 - Installer options `-NppDir`, `-ConfigDir` and `-Uninstall`
 - A list of known limits in the README

@@ -11,10 +11,10 @@
             <Keywords name="Numbers, extras1">A B C D E F a b c d e f _</Keywords>
             <Keywords name="Numbers, extras2"></Keywords>
             <Keywords name="Numbers, suffix1">n L</Keywords>
-            <Keywords name="Numbers, suffix2"></Keywords>
+            <Keywords name="Numbers, suffix2">px rem em vh vw vmin vmax ch pt ms s deg fr</Keywords>
             <Keywords name="Numbers, range">.eE+-</Keywords>
-            <Keywords name="Operators1">= + - * / % &amp; | ^ ~ ! ? , ; ( ) [ ] &lt; &gt;</Keywords>
-            <Keywords name="Operators2">=&gt; === !== == != &lt;= &gt;= &amp;&amp; || ?? ?. ++ -- += -= *= /= %= **= &amp;&amp;= ||= ??= ... ** : { }</Keywords>
+            <Keywords name="Operators1">= + - * / % &amp; | ^ ~ ! ? , ; ( ) [ ] } &lt; &gt;</Keywords>
+            <Keywords name="Operators2">=&gt; === !== == != &lt;= &gt;= &amp;&amp; || ?? ?. ++ -- += -= *= /= %= **= &amp;&amp;= ||= ??= ... ** : {</Keywords>
             <Keywords name="Folders in code1, open">{#if {#each {#await {#key {#snippet</Keywords>
             <Keywords name="Folders in code1, middle">{:else {:then {:catch</Keywords>
             <Keywords name="Folders in code1, close">{/if} {/each} {/await} {/key} {/snippet}</Keywords>
@@ -25,10 +25,10 @@
             <Keywords name="Folders in comment, middle"></Keywords>
             <Keywords name="Folders in comment, close"></Keywords>
             <Keywords name="Keywords1">$state $derived $effect $props $bindable $inspect $host $state.raw $state.snapshot $derived.by $effect.pre $effect.tracking $effect.root</Keywords>
-            <Keywords name="Keywords2">{@render {@html {@const {@debug {@attach</Keywords>
+            <Keywords name="Keywords2">{@render {@html {@const {@debug {@attach :global</Keywords>
             <Keywords name="Keywords3">var let const function return if else for while do switch case break continue default new delete typeof instanceof void in of class extends super this import export from as async await yield try catch finally throw static get set null undefined true false default:</Keywords>
             <Keywords name="Keywords4">script style template module lang context</Keywords>
-            <Keywords name="Keywords5">bind: on: use: transition: in: out: animate: class: style:</Keywords>
+            <Keywords name="Keywords5">bind: on: use: transition: in: out: animate: class: style: svelte:</Keywords>
             <Keywords name="Keywords6">onclick onchange oninput onsubmit onkeydown onkeyup onfocus onblur onmouseenter onmouseleave onmousedown onmouseup onscroll onload onerror</Keywords>
             <Keywords name="Keywords7">div span p a img button input form label select option textarea h1 h2 h3 h4 h5 h6 ul ol li nav header footer main section article aside table tr td th thead tbody br hr code pre blockquote em strong svg path circle rect line polygon</Keywords>
             <Keywords name="Keywords8">color: background: background-color: border: padding: margin: width: height: display: flex: grid: position: top: left: right: bottom: font-size: font-family: font-weight: text-align: line-height: opacity: transform: transition: animation: z-index: overflow: cursor:</Keywords>
