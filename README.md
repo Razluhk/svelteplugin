@@ -4,6 +4,10 @@ Syntax highlighting, code folding and autocomplete for **Svelte 5** components (
 
 This is a User Defined Language (UDL): two XML files plus an autocomplete file, not a binary plugin. Nothing to compile, it works with a stock Notepad++.
 
+| Dark mode | Light mode |
+|---|---|
+| ![A Svelte component in Notepad++ in dark mode](docs/screenshot-dark.png) | ![The same component in light mode](docs/screenshot-light.png) |
+
 ## Features
 
 - Runes: `$state`, `$derived`, `$effect`, `$props`, `$bindable`, `$inspect`, `$host` and their variants (`$state.raw`, `$derived.by`, ...)
