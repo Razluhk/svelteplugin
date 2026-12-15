@@ -1,113 +1,159 @@
 ﻿#Requires -Version 5.0
 <#
 .SYNOPSIS
-    Installs Svelte language support for Notepad++
+    Installs (or removes) Svelte language support for Notepad++
 
 .DESCRIPTION
-    Copies the UDL XML file and the autocomplete file to the correct
-    Notepad++ directories. Closes Notepad++ first if running.
+    Copies the UDL files into the userDefineLangs folder of the Notepad++
+    settings and the autocomplete file into the autoCompletion folder next
+    to notepad++.exe. Notepad++ reads both at startup, so restart it
+    afterwards.
 
 .PARAMETER Theme
-    'Dark' (default, VSCode-like) or 'Light'
+    'Both' (default), 'Dark' or 'Light'. With both variants installed,
+    Notepad++ uses the dark one in dark mode and the light one otherwise.
+    Pick a single variant if you use a dark theme without dark mode.
+
+.PARAMETER NppDir
+    Folder that contains notepad++.exe. Found through the registry if omitted.
+
+.PARAMETER ConfigDir
+    Notepad++ settings folder. Default: %APPDATA%\Notepad++, or NppDir for a
+    portable copy (doLocalConf.xml). Set it if you use cloud settings or
+    start Notepad++ with -settingsDir.
+
+.PARAMETER Uninstall
+    Remove the files instead of installing them.
 
 .EXAMPLE
     .\install.ps1
     .\install.ps1 -Theme Light
+    .\install.ps1 -NppDir 'D:\Tools\Notepad++'
 #>
 
 [CmdletBinding()]
 param(
-    [ValidateSet('Dark', 'Light')]
-    [string]$Theme = 'Dark'
+    [ValidateSet('Both', 'Dark', 'Light')]
+    [string]$Theme = 'Both',
+    [string]$NppDir,
+    [string]$ConfigDir,
+    [switch]$Uninstall
 )
 
 $ErrorActionPreference = 'Stop'
 
-Write-Host "Svelte Notepad++ Installer" -ForegroundColor Cyan
-Write-Host "==========================" -ForegroundColor Cyan
+$RepoRoot = Split-Path -Parent $PSScriptRoot
 
-# Resolve paths
-$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$RepoRoot = Split-Path -Parent $ScriptDir
-$UdlFile = if ($Theme -eq 'Light') {
-    Join-Path $RepoRoot 'udl\Svelte-Light.xml'
-} else {
-    Join-Path $RepoRoot 'udl\Svelte.xml'
-}
-$AutoCompleteFile = Join-Path $RepoRoot 'autocomplete\Svelte.xml'
+# One entry per variant. The autocomplete file must be named after the
+# <UserLang name="..."> of the UDL, so the light variant gets its own copy.
+$Variants = @(
+    @{ Theme = 'Dark';  Source = 'udl\Svelte.xml';       Udl = 'Svelte.udl.xml';       AutoComplete = 'Svelte.xml' }
+    @{ Theme = 'Light'; Source = 'udl\Svelte-Light.xml'; Udl = 'Svelte-Light.udl.xml'; AutoComplete = 'Svelte Light.xml' }
+)
+$AutoCompleteSource = Join-Path $RepoRoot 'autocomplete\Svelte.xml'
 
-if (-not (Test-Path $UdlFile)) {
-    Write-Error "UDL file not found: $UdlFile"
-}
+function Find-NppDir {
+    $candidates = @()
+    foreach ($key in 'HKLM:\SOFTWARE\Notepad++', 'HKLM:\SOFTWARE\WOW6432Node\Notepad++') {
+        $item = Get-Item -Path $key -ErrorAction SilentlyContinue
+        if ($item) { $candidates += $item.GetValue('') }
+    }
+    $candidates += "$env:ProgramFiles\Notepad++"
+    if (${env:ProgramFiles(x86)}) { $candidates += "${env:ProgramFiles(x86)}\Notepad++" }
 
-# Detect Notepad++ install location
-$NppRoots = @(
-    "$env:ProgramFiles\Notepad++",
-    "${env:ProgramFiles(x86)}\Notepad++"
-) | Where-Object { Test-Path $_ }
-
-$UserConfig = "$env:APPDATA\Notepad++"
-if (-not (Test-Path $UserConfig)) {
-    Write-Host "Notepad++ user config not found - creating: $UserConfig" -ForegroundColor Yellow
-    New-Item -ItemType Directory -Path $UserConfig -Force | Out-Null
+    foreach ($dir in $candidates) {
+        if ($dir -and (Test-Path (Join-Path $dir 'notepad++.exe'))) { return $dir }
+    }
+    return $null
 }
 
-if (-not $NppRoots) {
-    Write-Warning "Notepad++ install dir not found in Program Files. UDL will still install (uses %APPDATA%)."
-    $InstallRoot = $null
-} else {
-    $InstallRoot = $NppRoots | Select-Object -First 1
-}
+$script:Failed = 0
 
-Write-Host "User config: $UserConfig" -ForegroundColor Gray
-if ($InstallRoot) {
-    Write-Host "Install root: $InstallRoot" -ForegroundColor Gray
-}
-
-# Close Notepad++ if running (it locks userDefineLang.xml)
-$NppProc = Get-Process -Name 'notepad++' -ErrorAction SilentlyContinue
-if ($NppProc) {
-    Write-Host "Notepad++ is running - closing it..." -ForegroundColor Yellow
-    $NppProc | Stop-Process
-    Start-Sleep -Seconds 1
-}
-
-# Install UDL
-$UdlTargetDir = Join-Path $UserConfig 'userDefineLangs'
-if (-not (Test-Path $UdlTargetDir)) {
-    New-Item -ItemType Directory -Path $UdlTargetDir -Force | Out-Null
-}
-$UdlTarget = Join-Path $UdlTargetDir 'Svelte.udl.xml'
-Copy-Item -Path $UdlFile -Destination $UdlTarget -Force
-Write-Host "[OK] UDL installed: $UdlTarget" -ForegroundColor Green
-
-# Install Autocomplete
-if ($InstallRoot) {
-    $AcTargetDir = Join-Path $InstallRoot 'autoCompletion'
-} else {
-    $AcTargetDir = Join-Path $UserConfig 'plugins\APIs'
-}
-
-if (-not (Test-Path $AcTargetDir)) {
+function Remove-IfPresent([string]$Path) {
+    if (-not (Test-Path -LiteralPath $Path)) { return }
     try {
-        New-Item -ItemType Directory -Path $AcTargetDir -Force | Out-Null
+        Remove-Item -LiteralPath $Path -Force
+        Write-Host "[OK] Removed: $Path" -ForegroundColor Green
     } catch {
-        Write-Warning "Cannot create autocomplete dir: $AcTargetDir - skipping"
-        $AcTargetDir = $null
+        $script:Failed++
+        Write-Warning "Could not remove $Path (try an elevated PowerShell): $($_.Exception.Message)"
     }
 }
 
-if ($AcTargetDir -and (Test-Path $AutoCompleteFile)) {
-    $AcTarget = Join-Path $AcTargetDir 'Svelte.xml'
+function Copy-Checked([string]$Source, [string]$Target) {
     try {
-        Copy-Item -Path $AutoCompleteFile -Destination $AcTarget -Force
-        Write-Host "[OK] Autocomplete installed: $AcTarget" -ForegroundColor Green
+        $targetDir = Split-Path -Parent $Target
+        if (-not (Test-Path -LiteralPath $targetDir)) {
+            New-Item -ItemType Directory -Path $targetDir -Force | Out-Null
+        }
+        Copy-Item -LiteralPath $Source -Destination $Target -Force
+        Write-Host "[OK] Installed: $Target" -ForegroundColor Green
     } catch {
-        Write-Warning "Could not install autocomplete (try running as admin): $($_.Exception.Message)"
+        $script:Failed++
+        Write-Warning "Could not write $Target (try an elevated PowerShell): $($_.Exception.Message)"
     }
 }
 
-Write-Host ""
-Write-Host "Done! Start Notepad++ and open a .svelte file." -ForegroundColor Green
-Write-Host "Make sure auto-completion is enabled:" -ForegroundColor Gray
-Write-Host "  Settings -> Preferences -> Auto-Completion -> Enable auto-completion" -ForegroundColor Gray
+Write-Host 'Svelte support for Notepad++' -ForegroundColor Cyan
+
+if (-not $NppDir) { $NppDir = Find-NppDir }
+if ($NppDir -and -not (Test-Path (Join-Path $NppDir 'notepad++.exe'))) {
+    Write-Error "notepad++.exe not found in: $NppDir"
+}
+if (-not $ConfigDir) {
+    if ($NppDir -and (Test-Path (Join-Path $NppDir 'doLocalConf.xml'))) {
+        $ConfigDir = $NppDir
+    } else {
+        $ConfigDir = Join-Path $env:APPDATA 'Notepad++'
+    }
+}
+
+$UdlDir = Join-Path $ConfigDir 'userDefineLangs'
+Write-Host "Settings folder: $ConfigDir" -ForegroundColor Gray
+if ($NppDir) {
+    $AutoCompleteDir = Join-Path $NppDir 'autoCompletion'
+    Write-Host "Notepad++ folder: $NppDir" -ForegroundColor Gray
+} else {
+    $AutoCompleteDir = $null
+    Write-Warning 'Notepad++ folder not found: skipping autocomplete. Pass -NppDir to set it.'
+}
+
+foreach ($variant in $Variants) {
+    $udlTarget = Join-Path $UdlDir $variant.Udl
+    $wanted = (-not $Uninstall) -and ($Theme -in 'Both', $variant.Theme)
+
+    if ($wanted) {
+        Copy-Checked (Join-Path $RepoRoot $variant.Source) $udlTarget
+    } else {
+        # also clears the other variant when a single theme is requested
+        Remove-IfPresent $udlTarget
+    }
+
+    if ($AutoCompleteDir) {
+        $autoCompleteTarget = Join-Path $AutoCompleteDir $variant.AutoComplete
+        if ($wanted) {
+            Copy-Checked $AutoCompleteSource $autoCompleteTarget
+        } else {
+            Remove-IfPresent $autoCompleteTarget
+        }
+    }
+}
+
+# Versions up to 0.1.0 put the autocomplete file here when they did not find
+# the Notepad++ folder. Notepad++ never reads this location.
+Remove-IfPresent (Join-Path $ConfigDir 'plugins\APIs\Svelte.xml')
+
+Write-Host ''
+if (Get-Process -Name 'notepad++' -ErrorAction SilentlyContinue) {
+    Write-Host 'Notepad++ is running: restart it to apply the change.' -ForegroundColor Yellow
+}
+if ($script:Failed -gt 0) {
+    Write-Warning "$($script:Failed) file(s) could not be changed, see above."
+    exit 1
+}
+if ($Uninstall) {
+    Write-Host 'Done.' -ForegroundColor Green
+} else {
+    Write-Host 'Done. Open a .svelte file in Notepad++.' -ForegroundColor Green
+    Write-Host 'Autocomplete is switched on under Settings > Preferences > Auto-Completion.' -ForegroundColor Gray
+}
