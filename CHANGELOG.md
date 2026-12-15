@@ -12,17 +12,31 @@ All notable changes to this project will be documented in this file.
 - Hexadecimal numbers such as `0x1F` are highlighted as a whole
 - No more white boxes behind the text in dark mode: all styles set the foreground color only (`colorStyle="1"`)
 - The dark and the light variant now share the same word lists
+- A single-quoted string ends at the line end at the latest, so an apostrophe in plain text no longer colors the following lines
+- CSS properties are matched by prefix, so `color:red` without a space is recognized
+- `scripts/validate.sh` no longer crashes on a Windows console (it printed emoji) and keeps its LF line endings on checkout
+- Docs: corrected the autocomplete folder, removed steps that pointed to settings Notepad++ does not have, fixed dead links in the roadmap
 
 ### Changed
 - The dark variant is marked with `darkModeTheme="yes"`: with both files installed, Notepad++ uses the dark one in dark mode and the light one otherwise
 - Braces in script code no longer fold (they would break the folding of the block syntax)
+- The colon is no longer an operator of its own (the directives need it), so `a?b:c` or `button:disabled` are read as one word
+- The one-letter tags `i`, `b` and `u` left the tag list: they colored ordinary variables
+- The installer installs both variants by default, installs the autocomplete file for both language names, finds Notepad++ through the registry and no longer closes a running Notepad++
+- `uninstall.ps1` is a thin wrapper around `install.ps1 -Uninstall`
+- The samples use English texts
+
+### Added
+- `scripts/install.cmd` for machines where PowerShell does not run script files by default
+- Installer options `-NppDir`, `-ConfigDir` and `-Uninstall`
+- A list of known limits in the README
 
 ## [0.1.0] - 2026-05-10
 
 ### Added
 - Initial UDL (User Defined Language) for Svelte 5
-- Dark theme (`Svelte.xml`) — VSCode Dark+ inspired
-- Light theme (`Svelte-Light.xml`) — VSCode Light+ inspired
+- Dark theme (`Svelte.xml`), VSCode Dark+ inspired
+- Light theme (`Svelte-Light.xml`), VSCode Light+ inspired
 - Code folding for Svelte block syntax (`{#if}`, `{#each}`, `{#await}`, `{#key}`, `{#snippet}`)
 - Highlighting for Svelte 5 runes (`$state`, `$derived`, `$effect`, `$props`, `$bindable`, `$inspect`, `$host`)
 - Highlighting for special tags (`{@render}`, `{@html}`, `{@const}`, `{@debug}`, `{@attach}`)

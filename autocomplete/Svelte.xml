@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="Windows-1252" ?>
 <!--
 	Svelte autocomplete file for Notepad++
-	Place this file in: %APPDATA%\Notepad++\plugins\APIs\Svelte.xml
-	(or %ProgramFiles%\Notepad++\autoCompletion\Svelte.xml)
+	Place this file in the autoCompletion folder next to notepad++.exe,
+	for example %ProgramFiles%\Notepad++\autoCompletion\Svelte.xml.
+	The file name must match the name of the UDL: use a copy named
+	"Svelte Light.xml" for the light variant.
 -->
 <NotepadPlus>
 	<AutoComplete language="Svelte">

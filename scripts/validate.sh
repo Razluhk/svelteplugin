@@ -1,11 +1,10 @@
 #!/bin/bash
-# Validate UDL XML files using Python (works everywhere Python3 exists)
+# Check that the XML files are well-formed (needs bash and python3)
 set -e
 
 cd "$(dirname "$0")/.."
 
-echo "🔍 Validating UDL XML files..."
-echo ""
+echo "Validating XML files..."
 
 python3 - <<'PY'
 import xml.etree.ElementTree as ET
@@ -15,15 +14,12 @@ errors = 0
 for f in sorted(glob.glob('udl/*.xml') + glob.glob('autocomplete/*.xml')):
     try:
         ET.parse(f)
-        print(f'✅ {f}')
+        print(f'ok    {f}')
     except Exception as e:
-        print(f'❌ {f}: {e}')
+        print(f'ERROR {f}: {e}')
         errors += 1
 
-print()
-if errors == 0:
-    print('🎉 All XML files valid!')
-else:
-    print(f'💥 {errors} file(s) have errors')
-sys.exit(errors)
+if errors:
+    print(f'{errors} file(s) have errors')
+sys.exit(1 if errors else 0)
 PY

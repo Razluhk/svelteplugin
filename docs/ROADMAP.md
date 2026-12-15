@@ -1,55 +1,34 @@
 # Roadmap
 
-## ✅ Phase 1: UDL (User Defined Language) — DONE
+## Phase 1: UDL (User Defined Language), done
 
-- XML-based, no compilation needed
-- Syntax highlighting for runes, blocks, directives
-- Code folding for Svelte block syntax
-- Autocomplete file with Svelte 5 runes
-- Dark + Light themes
-- PowerShell installer
+- XML only, nothing to compile
+- Syntax highlighting for runes, blocks, special tags and directives
+- Code folding for the Svelte block syntax
+- Autocomplete file with call tips for the Svelte 5 runes
+- Dark and light variant
+- Installer script
 
-**Limitations of UDL:**
-- ❌ Cannot mix lexers (HTML + CSS + JS in same file are all colored by the same rules)
-- ❌ Cannot context-detect (e.g. inside `<script>` it should behave like JS, inside `<style>` like CSS)
-- ❌ Autocomplete is keyword-based, not context-aware
+Limits of a UDL:
 
-## 🚧 Phase 2: Real C++ Plugin (future)
+- One set of rules for the whole file: HTML, CSS and JavaScript are colored by the same word lists
+- No context: inside `<script>` it cannot behave like JavaScript, inside `<style>` not like CSS
+- Autocomplete works on keywords, it knows nothing about the code
 
-When the UDL hits its limits, the next step is a proper Notepad++ plugin DLL.
+## Phase 2: a lexer plugin (idea, not started)
 
-### Approach
+Coloring each part of a component by its own rules needs a real lexer, and that means a Notepad++ plugin: a DLL written in C++.
 
-1. Start from official **Notepad++ plugin template** (C++)
-   - https://github.com/npp-plugins/plugintemplate
-2. Use **Scintilla API** for editor interaction (`SCI_*` calls)
-3. Implement a custom lexer that:
-   - Tracks state (in markup / `<script>` / `<style>`)
-   - Delegates to existing Scintilla lexers (HTML / JavaScript / CSS) per region
-4. Add features UDL can't do:
-   - Context-aware autocomplete (props, components, etc.)
-   - Snippets (`#if<TAB>` expands to full block)
-   - Format on save (delegate to `prettier` via shell)
-   - Go-to-definition (basic, file-local)
+Rough plan:
 
-### Reference plugins (read their source)
+1. Start from the official plugin template: https://github.com/npp-plugins/plugintemplate
+2. Write a lexer that tracks where it is (markup, `<script>`, `<style>`) and colors each region by its own rules
+3. Add what a UDL cannot do, for example context-aware autocomplete and snippets
+4. Offer it for Plugin Admin through [nppPluginList](https://github.com/notepad-plus-plus/nppPluginList)
 
-| Plugin | Why look at it |
-|---|---|
-| [NppMarkdownPanel](https://github.com/mohabouje/NppMarkdownPanel) | Compact, modern C++ plugin |
-| [NppExec](https://github.com/d0vgan/nppexec) | Complex plugin, shows IPC patterns |
-| [JSTool](https://github.com/sunjw/jstoolnpp) | JS-specific helpers |
-| [DSpellCheck](https://github.com/Predelnik/DSpellCheck) | Background workers + UI |
+Plugins in C++ worth reading first: [NppExec](https://github.com/d0vgan/nppexec) and [DSpellCheck](https://github.com/Predelnik/DSpellCheck).
 
-### Build pipeline
+## Later ideas
 
-- Visual Studio 2022, C++17
-- x64 + Win32 builds
-- GitHub Actions CI: build on push, attach DLLs to releases
-- Submit to [nppPluginList](https://github.com/notepad-plus-plus/nppPluginList) for inclusion in Plugin Admin
-
-## 🔮 Phase 3: Niceties
-
-- LSP integration (talk to `svelte-language-server` over stdio) → real IntelliSense
-- Snippet library (componentize, `each` skeleton, `await` skeleton)
-- Side panel: component tree, props inspector
+- Talk to `svelte-language-server` for real code intelligence
+- A snippet library (`each` and `await` skeletons)

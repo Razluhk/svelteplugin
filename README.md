@@ -1,75 +1,100 @@
-# Notepad++ Svelte Support 🧩
+# Notepad++ Svelte Support
 
-Syntax highlighting + autocomplete for **Svelte 5** files (`.svelte`) in Notepad++.
+Syntax highlighting, code folding and autocomplete for **Svelte 5** components (`.svelte`) in Notepad++.
 
-> ⚠️ This is a **User Defined Language (UDL)** — it ships as XML, not as a binary plugin. No compilation needed, works with stock Notepad++.
+This is a User Defined Language (UDL): two XML files plus an autocomplete file, not a binary plugin. Nothing to compile, it works with a stock Notepad++.
 
-## ✨ Features
+## Features
 
-- 🎨 Syntax highlighting for Svelte markup, `<script>`, `<style>`
-- 🪄 Svelte 5 **runes** highlighted (`$state`, `$derived`, `$effect`, `$props`, …)
-- 🔁 **Block syntax** highlighted and folded (`{#if}` / `{:else}` / `{/if}`, `{#each}`, `{#await}`, `{#snippet}`, `{#key}`)
-- 🏷️ Special tags `{@render}`, `{@html}`, `{@const}`, `{@debug}`, `{@attach}`
-- 🎯 Directives: `bind:`, `on:`, `use:`, `transition:`, `class:`, `style:`
-- 💡 Autocomplete for Svelte runes & block syntax
-- 🌗 Two themes: **Dark** (VSCode-like) and **Light**
+- Runes: `$state`, `$derived`, `$effect`, `$props`, `$bindable`, `$inspect`, `$host` and their variants (`$state.raw`, `$derived.by`, ...)
+- Block syntax, highlighted and foldable: `{#if}` / `{:else}` / `{/if}`, `{#each}`, `{#await}`, `{#key}`, `{#snippet}`
+- Special tags: `{@render}`, `{@html}`, `{@const}`, `{@debug}`, `{@attach}`
+- Directives with any name: `bind:`, `on:`, `use:`, `transition:`, `in:`, `out:`, `animate:`, `class:`, `style:`
+- Comments (`//`, `/* */`, `<!-- -->`), strings, numbers, JavaScript keywords, common HTML tags and CSS properties
+- Autocomplete file: call tips for the runes, completion for directives, event attributes and keywords
+- A dark and a light variant. With both installed, Notepad++ uses the dark one in dark mode and the light one otherwise
 
-## 📦 Installation
+Checked with Notepad++ 8.9.8.
 
-### Easy way (Windows PowerShell)
+## Installation
+
+### With the script
 
 ```powershell
 git clone https://github.com/Razluhk/svelteplugin
 cd svelteplugin
-.\scripts\install.ps1                # Dark theme (default)
-.\scripts\install.ps1 -Theme Light   # Light theme
+.\scripts\install.cmd
 ```
 
-### Manual way
+You can also double-click `scripts\install.cmd`. It starts `install.ps1`, which copies
 
-1. **UDL (syntax highlighting):**
-   - Open Notepad++ → `Language` → `User Defined Language` → `Define your language…`
-   - Click **Import…** and select `udl/Svelte.xml` (or `Svelte-Light.xml`)
-   - Restart Notepad++
+- both UDL files into the `userDefineLangs` folder of your Notepad++ settings, and
+- the autocomplete file into the `autoCompletion` folder next to `notepad++.exe`.
 
-2. **Autocomplete:**
-   - Copy `autocomplete/Svelte.xml` to:
-     - `%ProgramFiles%\Notepad++\autoCompletion\Svelte.xml`
-   - Enable: `Settings` → `Preferences` → `Auto-Completion` → ✓ **Enable auto-completion on each input**
+The second step needs write access to the Notepad++ folder. If Notepad++ is installed under `Program Files`, start the script from an elevated prompt. Restart Notepad++ afterwards.
 
-3. Open a `.svelte` file — language should be auto-detected.
+Options (they work with `install.cmd` and `install.ps1` alike):
 
-## 🧪 Test it
+| Option | Meaning |
+|---|---|
+| `-Theme Dark` or `-Theme Light` | Install one variant only. Use this if you have a dark theme without dark mode. |
+| `-NppDir <folder>` | Folder that contains `notepad++.exe`, if the script does not find it. |
+| `-ConfigDir <folder>` | Settings folder, if you use cloud settings or `-settingsDir`. |
+| `-Uninstall` | Remove the files again. |
 
-The `samples/` folder contains real Svelte 5 components:
-- [`Counter.svelte`](samples/Counter.svelte) — runes, blocks, await, styles
-- [`TodoList.svelte`](samples/TodoList.svelte) — bindings, each blocks, events
+### By hand
 
-## 🗑️ Uninstall
+1. Copy `udl\Svelte.xml` and `udl\Svelte-Light.xml` into `%APPDATA%\Notepad++\userDefineLangs`.
+2. Copy `autocomplete\Svelte.xml` into the `autoCompletion` folder next to `notepad++.exe`, once as `Svelte.xml` and once as `Svelte Light.xml`. The file name has to match the name of the language.
+3. Restart Notepad++ and open a `.svelte` file.
+
+More detail and troubleshooting: [docs/INSTALL.md](docs/INSTALL.md).
+
+## Known limits
+
+A UDL has one set of rules for the whole file. Markup, `<script>` and `<style>` share the same word lists, which has a few visible effects:
+
+- Words such as `this`, `class` or `line` are colored in plain text as well.
+- Braces in script code do not fold, only the Svelte blocks do.
+- `//` starts a comment everywhere, also in a URL that is not inside quotes.
+- An apostrophe in plain text colors the rest of the line as a string.
+- CSS gets basic coloring only: properties are recognized, selectors such as `button:disabled` and names with a hyphen are not.
+- Autocomplete offers the runes only if `$` counts as a word character (Settings > Preferences > Delimiter). The call tips work without that.
+
+## Samples
+
+The `samples/` folder contains two Svelte 5 components to try the highlighting with:
+
+- [`Counter.svelte`](samples/Counter.svelte): runes, blocks, await, styles
+- [`TodoList.svelte`](samples/TodoList.svelte): bindings, each blocks, events
+
+## Uninstall
 
 ```powershell
-.\scripts\uninstall.ps1
+.\scripts\install.cmd -Uninstall
 ```
 
-## 🛠️ Development
+## Development
 
 ```bash
-# Validate XML files
+# check that the XML files are well-formed (needs bash and python3)
 ./scripts/validate.sh
 ```
 
-## 🗺️ Roadmap
+The two UDL files differ only in their colors, the language name and the `darkModeTheme` flag. Change the word lists in both.
 
-This project starts as a UDL. If real Svelte support needs more (like multi-language lexing of HTML+CSS+JS within one file, or context-aware autocomplete), Phase 2 will be a real C++ Notepad++ plugin. See [`docs/ROADMAP.md`](docs/ROADMAP.md).
+## Roadmap
 
-## 🤝 Contributing
+Coloring `<script>` as JavaScript and `<style>` as CSS needs a real lexer, which a UDL cannot provide. See [docs/ROADMAP.md](docs/ROADMAP.md).
 
-Found a missing keyword? A wrong color? PRs welcome! Edit the `udl/*.xml`, run `./scripts/validate.sh`, open PR.
+## Contributing
 
-## 📜 License
+Found a missing keyword or a wrong color? Pull requests are welcome: edit `udl/*.xml`, run `./scripts/validate.sh`, look at the samples in Notepad++.
 
-MIT — see [LICENSE](LICENSE).
+## License
 
-## 🙏 Credits
+MIT, see [LICENSE](LICENSE).
 
-Inspired by other community Notepad++ language packs (e.g. the official [userDefinedLanguages](https://github.com/notepad-plus-plus/userDefinedLanguages) repo). Color palette inspired by VSCode Dark+ / Light+.
+## Credits
+
+Inspired by the community language packs in the official [userDefinedLanguages](https://github.com/notepad-plus-plus/userDefinedLanguages) collection. The color palette follows VS Code Dark+ and Light+.

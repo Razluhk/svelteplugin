@@ -1,7 +1,7 @@
 <script>
 	let todos = $state([
-		{ id: 1, text: 'Lerne Svelte', done: false },
-		{ id: 2, text: 'Notepad++ Plugin bauen', done: true }
+		{ id: 1, text: 'Learn Svelte', done: false },
+		{ id: 2, text: 'Try the Notepad++ UDL', done: true }
 	]);
 	let newTodo = $state('');
 
@@ -19,10 +19,10 @@
 	}
 </script>
 
-<h1>Todos ({remaining} offen)</h1>
+<h1>Todos ({remaining} open)</h1>
 
 <form onsubmit={(e) => { e.preventDefault(); addTodo(); }}>
-	<input bind:value={newTodo} placeholder="Neues Todo..." />
+	<input bind:value={newTodo} placeholder="New todo..." />
 	<button type="submit">+</button>
 </form>
 
