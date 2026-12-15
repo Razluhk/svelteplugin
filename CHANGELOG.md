@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.3.0] - 2026-12-15
+
+### Changed
+- Tags are recognized by the `<` in front of them instead of by a word list. Components (`<Counter>`) and any other tag are colored, and a variable named `form`, `label` or `main` is no longer taken for a tag. Closing tags are colored as a whole
+- `$state`, `$derived`, `$props` and `$bindable` are matched by prefix, so a rune with a type argument (`$state<Item[]>`) stays a rune
+
+### Added
+- Store references (`$count`, `$page.url`, `$$props`) get the color of the directives
+- TypeScript keywords: `interface`, `enum`, `implements`, `readonly`, `declare`, `satisfies`, `keyof`, `namespace`
+
 ## [0.2.0] - 2026-12-15
 
 ### Fixed

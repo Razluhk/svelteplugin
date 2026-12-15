@@ -10,12 +10,14 @@ This is a User Defined Language (UDL): two XML files plus an autocomplete file, 
 
 ## Features
 
-- Runes: `$state`, `$derived`, `$effect`, `$props`, `$bindable`, `$inspect`, `$host` and their variants (`$state.raw`, `$derived.by`, ...)
+- Runes: `$state`, `$derived`, `$effect`, `$props`, `$bindable`, `$inspect`, `$host` and their variants (`$state.raw`, `$derived.by`, ...), also with a type argument (`$state<Item[]>`)
+- Store references (`$count`, `$page.url`) in a color of their own
 - Block syntax, highlighted and foldable: `{#if}` / `{:else}` / `{/if}`, `{#each}`, `{#await}`, `{#key}`, `{#snippet}`
 - Special tags: `{@render}`, `{@html}`, `{@const}`, `{@debug}`, `{@attach}`
 - Svelte elements such as `<svelte:head>` and `<svelte:window>`, and `:global` in styles
 - Directives with any name: `bind:`, `on:`, `use:`, `transition:`, `in:`, `out:`, `animate:`, `class:`, `style:`
-- Comments (`//`, `/* */`, `<!-- -->`), strings, numbers (also with CSS units), JavaScript keywords, common HTML tags and CSS properties
+- Tags and components: whatever follows a `<` is a tag (`<div>`, `<Counter>`), so a variable named `form` or `label` stays plain
+- Comments (`//`, `/* */`, `<!-- -->`), strings, numbers (also with CSS units), JavaScript keywords, a few TypeScript keywords (`interface`, `enum`, `readonly`, `satisfies`, ...) and CSS properties
 - Autocomplete file: call tips for the runes, completion for directives, event attributes and keywords
 - A dark and a light variant. With both installed, Notepad++ uses the dark one in dark mode and the light one otherwise
 
@@ -59,7 +61,9 @@ More detail and troubleshooting: [docs/INSTALL.md](docs/INSTALL.md).
 
 A UDL has one set of rules for the whole file. Markup, `<script>` and `<style>` share the same word lists, which has a few visible effects:
 
-- Words such as `this`, `class` or `line` are colored in plain text as well.
+- Words such as `this`, `class` or `for` are colored in plain text as well. For that reason TypeScript words that are common in page text (`type`, `number`, `string`, `public`) are left out.
+- `<` no longer ends a word. A tag that touches the text before it (`Item<span>`) is not colored, and neither is a comparison without spaces (`a<b`).
+- A store whose name starts like `$state`, `$derived`, `$props` or `$bindable` (`$stateful`) gets the rune color.
 - Braces in script code do not fold, only the Svelte blocks do.
 - An opening brace that touches the next word (`{count}`) is not colored, the closing one is.
 - `//` starts a comment everywhere, also in a URL that is not inside quotes.
