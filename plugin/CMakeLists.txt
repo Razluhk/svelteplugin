@@ -9,6 +9,13 @@ set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
 configure_file(src/Version.h.in ${CMAKE_CURRENT_BINARY_DIR}/generated/Version.h @ONLY)
 
+# The style files are embedded in the DLL, which writes the one for the
+# current mode on its first start (see PluginMain.cpp).
+file(READ config/SvelteLexer.xml SVELTE_LIGHT_XML)
+file(READ config/SvelteLexer-dark.xml SVELTE_DARK_XML)
+configure_file(src/StyleConfigs.h.in ${CMAKE_CURRENT_BINARY_DIR}/generated/StyleConfigs.h @ONLY)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS config/SvelteLexer.xml config/SvelteLexer-dark.xml)
+
 set(THIRD_PARTY ${CMAKE_CURRENT_SOURCE_DIR}/third_party)
 
 # The lexer itself, shared by the plugin DLL and the test program.
@@ -36,4 +43,8 @@ foreach(sample ${SAMPLE_FILES})
     add_test(NAME lex_${name}
              COMMAND lexdump --dll $<TARGET_FILE:SvelteLexer> --check
                      ${CMAKE_CURRENT_SOURCE_DIR}/test/expected/${name}.txt ${sample})
+endforeach()
+foreach(config SvelteLexer SvelteLexer-dark)
+    add_test(NAME config_${config}
+             COMMAND lexdump --dll $<TARGET_FILE:SvelteLexer> --config ${CMAKE_CURRENT_SOURCE_DIR}/config/${config}.xml)
 endforeach()

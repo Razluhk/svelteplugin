@@ -4,6 +4,7 @@
 //   lexdump --dll <SvelteLexer.dll> <file>                  print the result
 //   lexdump --dll <SvelteLexer.dll> --write <expected> <file> write it
 //   lexdump --dll <SvelteLexer.dll> --check <expected> <file> compare, exit 1 on a difference
+//   lexdump --dll <SvelteLexer.dll> --config <SvelteLexer.xml>  check a style file against the lexer
 //
 // Besides the full run it lexes again from the start of every line, with the
 // style of the character before as the initial style, the way Scintilla
@@ -223,14 +224,16 @@ int main(int argc, char **argv) {
     const char *dllPath = nullptr;
     const char *expectedPath = nullptr;
     const char *inputPath = nullptr;
+    const char *configPath = nullptr;
     bool write = false;
     for (int i = 1; i < argc; ++i) {
         if (std::strcmp(argv[i], "--dll") == 0 && i + 1 < argc) dllPath = argv[++i];
         else if (std::strcmp(argv[i], "--check") == 0 && i + 1 < argc) expectedPath = argv[++i];
+        else if (std::strcmp(argv[i], "--config") == 0 && i + 1 < argc) configPath = argv[++i];
         else if (std::strcmp(argv[i], "--write") == 0 && i + 1 < argc) { expectedPath = argv[++i]; write = true; }
         else inputPath = argv[i];
     }
-    if (!dllPath || !inputPath) return Fail("usage: lexdump --dll <dll> [--check|--write <expected>] <file>");
+    if (!dllPath || (!inputPath && !configPath)) return Fail("usage: lexdump --dll <dll> [--check|--write <expected>] <file>");
 
     HMODULE dll = LoadLibraryA(dllPath);
     if (!dll) return Fail("cannot load the DLL");
@@ -254,6 +257,33 @@ int main(int argc, char **argv) {
     auto *lexer = static_cast<Scintilla::ILexer5 *>(ex.createLexer("Svelte"));
     if (!lexer) return Fail("CreateLexer(\"Svelte\") returned null");
     if (lexer->Version() != Scintilla::lvRelease5) return Fail("lexer is not an ILexer5");
+
+    if (configPath) {
+        // Every style of the lexer once, by number and name, with both colors.
+        const std::string config = ReadFile(configPath);
+        int found = 0;
+        for (size_t pos = config.find("<WordsStyle "); pos != std::string::npos;
+             pos = config.find("<WordsStyle ", pos + 1)) {
+            const size_t end = config.find("/>", pos);
+            const std::string row = config.substr(pos, end - pos);
+            const std::string expected = std::string("name=\"") + lexer->NameOfStyle(found) + "\" styleID=\"" +
+                                         std::to_string(found) + "\"";
+            if (row.find(expected) == std::string::npos || row.find("fgColor=\"") == std::string::npos ||
+                row.find("bgColor=\"") == std::string::npos) {
+                std::fprintf(stderr, "lexdump: %s: style %d should be %s with fgColor and bgColor\n", configPath, found,
+                             expected.c_str());
+                return 1;
+            }
+            ++found;
+        }
+        if (found != lexer->NamedStyles()) {
+            std::fprintf(stderr, "lexdump: %s has %d styles, the lexer %d\n", configPath, found, lexer->NamedStyles());
+            return 1;
+        }
+        std::printf("ok: %s\n", configPath);
+        lexer->Release();
+        return 0;
+    }
 
     Document full(ReadFile(inputPath));
     RunAll(full, lexer, 0, 0);
