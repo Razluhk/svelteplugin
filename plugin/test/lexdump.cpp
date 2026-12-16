@@ -260,22 +260,29 @@ int main(int argc, char **argv) {
     if (full.Errors()) return Fail("the lexer styled past the end of the document");
     const std::string dump = Dump(full, lexer);
 
-    // Restart at every line and compare with the full run.
+    // Restart at every line and compare with the full run: once with the same
+    // lexer instance (it knows the line states) and once with a new instance
+    // (it does not, and has to start over at line 1).
     for (Sci_Position line = 1; line < full.LineCount(); ++line) {
         const Sci_Position start = full.LineStart(line);
         if (start >= full.Length()) break;
-        Document part(full.Text());
-        part.Styles().assign(full.Styles().begin(), full.Styles().begin() + start);
-        part.Styles().resize(full.Styles().size(), 0);
-        for (Sci_Position l = 0; l < line; ++l) {
-            part.Levels()[static_cast<size_t>(l)] = full.Levels()[static_cast<size_t>(l)];
-            part.LineStates()[static_cast<size_t>(l)] = full.LineStates()[static_cast<size_t>(l)];
-        }
-        RunAll(part, lexer, static_cast<Sci_PositionU>(start), full.Styles()[static_cast<size_t>(start - 1)]);
-        if (part.Styles() != full.Styles() || part.Levels() != full.Levels()) {
-            std::fprintf(stderr, "lexdump: restart at line %zd gives other styles or fold levels than the full run\n",
-                         static_cast<size_t>(line + 1));
-            return 1;
+        for (int fresh = 0; fresh < 2; ++fresh) {
+            Document part(full.Text());
+            part.Styles().assign(full.Styles().begin(), full.Styles().begin() + start);
+            part.Styles().resize(full.Styles().size(), 0);
+            for (Sci_Position l = 0; l < line; ++l) {
+                part.Levels()[static_cast<size_t>(l)] = full.Levels()[static_cast<size_t>(l)];
+                part.LineStates()[static_cast<size_t>(l)] = full.LineStates()[static_cast<size_t>(l)];
+            }
+            auto *restarted = fresh ? static_cast<Scintilla::ILexer5 *>(ex.createLexer("Svelte")) : lexer;
+            RunAll(part, restarted, static_cast<Sci_PositionU>(start), full.Styles()[static_cast<size_t>(start - 1)]);
+            if (fresh) restarted->Release();
+            if (part.Errors() || part.Styles() != full.Styles() || part.Levels() != full.Levels()) {
+                std::fprintf(stderr,
+                             "lexdump: restart at line %zd (%s lexer) gives other styles or fold levels than the full run\n",
+                             static_cast<size_t>(line + 1), fresh ? "new" : "same");
+                return 1;
+            }
         }
     }
     lexer->Release();

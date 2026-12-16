@@ -1,6 +1,6 @@
 # Svelte lexer plugin for Notepad++ (work in progress)
 
-A Notepad++ plugin that makes **Svelte** a language of its own, with a lexer that knows whether it is in the markup, in `<script>` or in `<style>`. It is not usable yet: so far the lexer gives every character the default style. Progress and the next stages: [docs/ROADMAP.md](../docs/ROADMAP.md). Until it is done, use the UDL in the root of this repository.
+A Notepad++ plugin that makes **Svelte** a language of its own, with a lexer that knows whether it is in the markup, in `<script>` or in `<style>`. Markup, Svelte blocks, expressions and the JavaScript/TypeScript of `<script>` are lexed and fold. Still missing: CSS in `<style>` (one color for now), colors for dark mode, a release. Progress and the next stages: [docs/ROADMAP.md](../docs/ROADMAP.md). Until it is released, use the UDL in the root of this repository.
 
 ## Build
 
@@ -27,12 +27,19 @@ It builds `SvelteLexer.dll` for x64 and x86 in Release and runs the tests. The D
 plugin\build\x64\Release\lexdump.exe --dll plugin\build\x64\Release\SvelteLexer.dll plugin\test\samples\Counter.svelte
 ```
 
-`ctest` runs it with `--check` for every file in `test/samples` against `test/expected`. After a deliberate change of the lexer, rewrite an expected file with `--write <file>` and review the diff. Each run also restarts the lexer at every line and fails if that gives other styles or fold levels than lexing the whole file.
+`ctest` runs it with `--check` for every file in `test/samples` against `test/expected`. After a deliberate change of the lexer, rewrite an expected file with `--write <file>` and review the diff. Each run also restarts the lexer at every line, once with the same lexer and once with a new one, and fails if that gives other styles or fold levels than lexing the whole file.
+
+To look at the result in color, render expected files as an HTML page with the colors of `config/SvelteLexer.xml`:
+
+```bat
+py plugin\test\preview.py plugin\config\SvelteLexer.xml preview.html plugin\test\expected\Markup.txt
+```
 
 ## Layout
 
 - `src/PluginMain.cpp`: plugin and Lexilla exports (`src/SvelteLexer.def` lists them)
-- `src/SvelteLexer.cpp`: the lexer, `src/Styles.h`: its style numbers (never renumber)
+- `src/SvelteLexer.cpp`: the lexer. It works line by line; the nesting at the end of each line (tags, expressions, script, comments, fold level) is a `State`, interned per lexer, and the line state holds its id, so Scintilla can restart at any line
+- `src/Styles.h`: the style numbers (never renumber)
 - `src/NppPlugin.h`: the few plugin interface structures, written from the documented interface so the plugin stays MIT licensed
 - `config/SvelteLexer.xml`: style names and colors for Notepad++
 - `third_party/`: Scintilla and Lexilla interface headers with their license (taken from the Notepad++ repository)

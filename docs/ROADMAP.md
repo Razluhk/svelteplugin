@@ -21,10 +21,10 @@ Coloring each part of a component by its own rules needs a real lexer, and that 
 
 Stages:
 
-1. Done: the DLL with the plugin and Lexilla exports, an `ILexer5` that describes its 30 styles, the style file `plugins\Config\SvelteLexer.xml`, x64 and x86 builds. Notepad++ 8.9.8 loads it and opens `.svelte` files with it. The lexer still gives every character the default style.
+1. Done: the DLL with the plugin and Lexilla exports, an `ILexer5` that describes its 30 styles, the style file `plugins\Config\SvelteLexer.xml`, x64 and x86 builds. Notepad++ 8.9.8 loads it and opens `.svelte` files with it.
 2. Done: `lexdump`, a test program that loads the DLL like Notepad++, lexes the samples in `plugin/test/samples` and compares with `plugin/test/expected`. It also restarts the lexer at every line, as Scintilla does after an edit, and expects the same result.
-3. Markup: tags, attributes, Svelte blocks and special tags, directives, `{...}` expressions, comments, folding
-4. Script: JavaScript and TypeScript keywords, strings, template literals, regular expressions, numbers (also `1_000`), runes, stores, folding of braces
+3. Done: markup. Tags (also over several lines), attributes, directives, quoted and unquoted values, `{...}` expressions in text and in values, Svelte blocks and special tags, HTML comments, character references. Folding of elements, blocks, braces and comments; an element folds from the line of its name.
+4. Done: script, in `<script>` and in every expression. JavaScript and TypeScript keywords (not after a `.`, not as a name in front of `:`), strings, template literals with nested `${...}`, regular expressions told apart from division, numbers (`1_000`, `0x1F`, `2.5e3`, `10n`), runes with their members (`$state.raw`, `$derived.by`), stores, block comments. `</script>` ends the region wherever it stands, as in HTML.
 5. Style: selectors, properties, values with units, `:global`
 6. Light and dark colors, function list and autocomplete for the new language
 7. Builds for x86, x64 and ARM64 in GitHub Actions, a release, and an entry in Plugins Admin through [nppPluginList](https://github.com/notepad-plus-plus/nppPluginList)
