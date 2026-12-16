@@ -7,9 +7,8 @@
 // Scintilla can restart the lexer at any line start. If an id is unknown (a
 // new lexer instance on a styled document), the lexer starts again at line 0.
 //
-// Stages (docs/ROADMAP.md): markup, Svelte blocks, expressions and the
-// JavaScript/TypeScript of <script> are lexed. The content of <style> still
-// gets the CSS default style; CSS follows in stage 5.
+// Stages (docs/ROADMAP.md): markup, Svelte blocks, expressions, the
+// JavaScript/TypeScript of <script> and the CSS of <style> are lexed.
 #include "SvelteLexer.h"
 
 #include <algorithm>
@@ -133,13 +132,18 @@ enum class Ctx : uint8_t {
     Style,         // content of <style>; data: fold level inside the region
     Template,      // `template literal`
     TemplateExpr,  // ${...} in a template literal; data: open braces inside
-    JsComment,     // /* block comment */
+    JsComment,     // /* block comment */ in script
+    CssBlock,      // { ... } of a CSS rule; data: kCssValue while in a value
+    CssPrelude,    // after an at-rule up to its "{" or ";"
+    CssComment,    // /* comment */ in style
 };
 
 constexpr uint8_t kTagClosing = 1;
 constexpr uint8_t kTagScript = 2;
 constexpr uint8_t kTagStyle = 4;
 constexpr uint8_t kTagVoid = 8;
+
+constexpr uint8_t kCssValue = 1;
 
 constexpr uint8_t kExprBlock = 0x80;
 constexpr uint8_t kDepthMask = 0x7F;
@@ -211,7 +215,10 @@ public:
             case Ctx::TemplateExpr: LexJs(); break;
             case Ctx::Template: LexTemplate(); break;
             case Ctx::JsComment: LexJsComment(); break;
-            case Ctx::Style: Set(1, CssDefault); break;
+            case Ctx::Style: LexCssSelector(); break;
+            case Ctx::CssBlock: LexCssBlock(); break;
+            case Ctx::CssPrelude: LexCssPrelude(); break;
+            case Ctx::CssComment: LexCssComment(); break;
             }
         }
     }
@@ -686,6 +693,249 @@ private:
         }
         Set(1, JsComment);
     }
+
+    // ---- CSS
+
+    static bool IsCssNameStart(char c) { return IsAlpha(c) || c == '_' || IsHigh(c); }
+    static bool IsCssIdentChar(char c) { return IsCssNameStart(c) || c == '-' || IsDigit(c); }
+
+    // True if a name starts at p: "color", "-webkit-box", "--gap", but not
+    // a lone "-".
+    bool AtCssIdent(size_t p) const {
+        if (p >= n_) return false;
+        if (IsCssNameStart(s_[p])) return true;
+        return s_[p] == '-' && p + 1 < n_ && (IsCssNameStart(s_[p + 1]) || s_[p + 1] == '-');
+    }
+
+    size_t CssIdentEnd(size_t p) const {
+        while (p < n_ && IsCssIdentChar(s_[p])) ++p;
+        return p;
+    }
+
+    // True if a number starts here: 12, .5, -3, +1.5
+    bool AtCssNumber() const {
+        const char c = Ch();
+        if (IsDigit(c)) return true;
+        if (c == '.') return IsDigit(Ch(1));
+        if (c == '+' || c == '-') return IsDigit(Ch(1)) || (Ch(1) == '.' && IsDigit(Ch(2)));
+        return false;
+    }
+
+    // A number with its unit or %: 12px, 1.5rem, 50%, -0.5turn
+    void CssNumber() {
+        size_t p = i_;
+        if (s_[p] == '+' || s_[p] == '-') ++p;
+        while (p < n_ && IsDigit(s_[p])) ++p;
+        if (p + 1 < n_ && s_[p] == '.' && IsDigit(s_[p + 1])) {
+            ++p;
+            while (p < n_ && IsDigit(s_[p])) ++p;
+        }
+        if (p + 1 < n_ && (s_[p] == 'e' || s_[p] == 'E') && IsDigit(s_[p + 1])) {
+            p += 2;
+            while (p < n_ && IsDigit(s_[p])) ++p;
+        }
+        if (p < n_ && s_[p] == '%') {
+            ++p;
+        } else {
+            while (p < n_ && IsAlpha(s_[p])) ++p;
+        }
+        Set(p - i_, Style::CssNumber);
+    }
+
+    void CssString() {
+        const char quote = Ch();
+        size_t p = i_ + 1;
+        while (p < n_ && s_[p] != quote && !IsEol(s_[p])) {
+            p += (s_[p] == '\\' && p + 1 < n_ && !IsEol(s_[p + 1])) ? 2 : 1;
+        }
+        if (p < n_ && s_[p] == quote) ++p;
+        Set(p - i_, Style::CssString);
+    }
+
+    // Comments, strings and "{" are the same in every CSS context.
+    bool CssCommon() {
+        const char c = Ch();
+        if (c == '/' && Ch(1) == '*') {
+            Set(2, Style::CssComment);
+            Push(Ctx::CssComment);
+            LevelUp();
+            return true;
+        }
+        if (c == '"' || c == '\'') {
+            CssString();
+            return true;
+        }
+        if (c == '{') {
+            Set(1, Style::CssDefault);
+            Push(Ctx::CssBlock, 0);
+            LevelUp();
+            return true;
+        }
+        return false;
+    }
+
+    // Selectors, at the top of <style> and for rules nested in a rule.
+    void LexCssSelector() {
+        if (CssCommon()) return;
+        const char c = Ch();
+        if (c == '@' && AtCssIdent(i_ + 1)) {
+            Set(CssIdentEnd(i_ + 1) - i_, Style::CssAtRule);
+            Push(Ctx::CssPrelude);
+            return;
+        }
+        if (c == ':') {
+            size_t p = i_ + 1;
+            if (p < n_ && s_[p] == ':') ++p;
+            const size_t end = CssIdentEnd(p);
+            if (end == p) {
+                Set(1, Style::CssDefault);
+            } else {
+                const bool global = end - p == 6 && s_.compare(p, 6, "global") == 0;
+                Set(end - i_, global ? Style::CssAtRule : Style::CssPseudo);
+            }
+            return;
+        }
+        if ((c == '.' || c == '#') && AtCssIdent(i_ + 1)) {
+            Set(CssIdentEnd(i_ + 1) - i_, Style::CssSelector);
+            return;
+        }
+        if (AtCssIdent(i_)) {
+            Set(CssIdentEnd(i_) - i_, Style::CssSelector);
+            return;
+        }
+        if (c == '*' || c == '&') {
+            Set(1, Style::CssSelector);
+            return;
+        }
+        if (AtCssNumber()) {  // keyframe selectors: 0%, 50%
+            CssNumber();
+            return;
+        }
+        Set(1, Style::CssDefault);
+    }
+
+    // Inside { }: declarations, or rules nested in the rule.
+    void LexCssBlock() {
+        Frame &f = st_.Top();
+        const char c = Ch();
+        if (c == '}') {
+            Set(1, Style::CssDefault);
+            Pop();
+            LevelDown();
+            return;
+        }
+        if (f.data & kCssValue) {
+            if (c == ';') {
+                f.data = static_cast<uint8_t>(f.data & ~kCssValue);
+                Set(1, Style::CssDefault);
+                return;
+            }
+            LexCssValue();
+            return;
+        }
+        if (IsSpace(c) || c == ';') {
+            Set(1, Style::CssDefault);
+            return;
+        }
+        if (AtCssIdent(i_) && IsCssProperty()) {
+            Set(CssIdentEnd(i_) - i_, Style::CssProperty);
+            while (i_ < n_ && (Ch() == ' ' || Ch() == '\t')) Set(1, Style::CssDefault);
+            Set(1, Style::CssDefault);  // the ":"
+            f.data = static_cast<uint8_t>(f.data | kCssValue);
+            return;
+        }
+        LexCssSelector();
+    }
+
+    // At a name in a rule: a property if a ":" follows and the rest of the
+    // line has no "{" before the next ";" or "}" (else it is a nested rule
+    // such as a:hover { ... }).
+    bool IsCssProperty() const {
+        size_t p = CssIdentEnd(i_);
+        while (p < n_ && (s_[p] == ' ' || s_[p] == '\t')) ++p;
+        if (p >= n_ || s_[p] != ':') return false;
+        for (size_t q = p + 1; q < n_ && !IsEol(s_[q]); ++q) {
+            if (s_[q] == ';' || s_[q] == '}') return true;
+            if (s_[q] == '{') return false;
+        }
+        return true;
+    }
+
+    void LexCssValue() {
+        if (CssCommon()) return;
+        const char c = Ch();
+        if (AtCssNumber()) {
+            CssNumber();
+            return;
+        }
+        if (c == '#' && (IsAlpha(Ch(1)) || IsDigit(Ch(1)))) {  // #fff, #a0b1c2
+            Set(CssIdentEnd(i_ + 1) - i_, Style::CssNumber);
+            return;
+        }
+        if (c == '!' && IsAlpha(Ch(1))) {  // !important
+            Set(CssIdentEnd(i_ + 1) - i_, Style::CssAtRule);
+            return;
+        }
+        if (AtCssIdent(i_)) {
+            CssValueName();
+            return;
+        }
+        Set(1, Style::CssDefault);
+    }
+
+    // A name in a value or after an at-rule. url(...) without quotes may
+    // hold "//" and ":", so its content is one string.
+    void CssValueName() {
+        const size_t end = CssIdentEnd(i_);
+        if (end - i_ == 3 && Lower(s_.substr(i_, 3)) == "url" && end < n_ && s_[end] == '(') {
+            size_t q = end + 1;
+            while (q < n_ && (s_[q] == ' ' || s_[q] == '\t')) ++q;
+            if (q < n_ && s_[q] != '"' && s_[q] != '\'' && s_[q] != ')') {
+                Set(end + 1 - i_, Style::CssValue);
+                size_t r = i_;
+                while (r < n_ && s_[r] != ')' && !IsEol(s_[r])) ++r;
+                if (r > i_) Set(r - i_, Style::CssString);
+                return;
+            }
+        }
+        Set(end - i_, Style::CssValue);
+    }
+
+    // After an at-rule: @media (max-width: 600px) {, @import 'x';
+    void LexCssPrelude() {
+        const char c = Ch();
+        if (c == '{') {
+            Pop();
+            CssCommon();
+            return;
+        }
+        if (c == ';') {
+            Set(1, Style::CssDefault);
+            Pop();
+            return;
+        }
+        if (CssCommon()) return;
+        if (AtCssNumber()) {
+            CssNumber();
+            return;
+        }
+        if (AtCssIdent(i_)) {
+            CssValueName();
+            return;
+        }
+        Set(1, Style::CssDefault);
+    }
+
+    void LexCssComment() {
+        if (At("*/")) {
+            Set(2, Style::CssComment);
+            Pop();
+            LevelDown();
+            return;
+        }
+        Set(1, Style::CssComment);
+    }
+
 
     const std::string &s_;
     const size_t n_;

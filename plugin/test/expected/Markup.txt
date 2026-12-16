@@ -54,5 +54,5 @@
 54 400 | tag"</div>"
 55 400 |
 56 400H | tag"<style>"
-57 401 | css default"\tp { color: red; }"
+57 401 | css default"\t" css selector"p" css default" { " css property"color" css default": " css value"red" css default"; }"
 58 400 | tag"</style>"

@@ -1,0 +1,41 @@
+1 400 | tag"<div" default" " attribute"class" default"=" attribute value"\"card\"" tag">" default"x" tag"</div>"
+2 400 |
+3 400H | tag"<style" default" " attribute"lang" default"=" attribute value"\"css\"" tag">"
+4 401H | css default"\t" css comment"/* a comment"
+5 401 | css comment"\t   over two lines { } */"
+6 401 | css default"\t" css at-rule"@import" css default" " css value"url(" css string"https://example.com/a.css" css default");"
+7 401 | css default"\t" css at-rule"@import" css default" " css string"'theme.css'" css default";"
+8 401 |
+9 401H | css default"\t" css selector".card" css default", " css selector"#main" css default" > " css selector"p" css default" + " css selector"span" css default" ~ " css selector"a" css default"[" css selector"href" css default"^=" css string"\"https\"" css default"] {"
+10 402 | css default"\t\t" css property"color" css default": " css number"#ff3e00" css default";"
+11 402 | css default"\t\t" css property"margin" css default": " css number"0" css default" " css value"auto" css default" " css number"-0.5rem" css default" " css number"1.5em" css default";"
+12 402 | css default"\t\t" css property"width" css default": " css value"calc" css default"(" css number"100%" css default" - " css number"2" css default" * " css value"var" css default"(" css value"--gap" css default", " css number"8px" css default"));"
+13 402 | css default"\t\t" css property"background" css default": " css value"url" css default"(" css string"\"img.png\"" css default") " css value"no-repeat" css default", " css value"url(" css string"data/x.svg" css default");"
+14 402 | css default"\t\t" css property"font-family" css default": " css string"'Inter'" css default", " css value"sans-serif" css default" " css at-rule"!important" css default";"
+15 402 | css default"\t\t" css property"grid-template-areas" css default":"
+16 402 | css default"\t\t\t" css string"'head head'"
+17 402 | css default"\t\t\t" css string"'side main'" css default";"
+18 401 | css default"\t}"
+19 401 |
+20 401H | css default"\t" css selector"a" css pseudo":hover" css default", " css selector"li" css pseudo":nth-child" css default"(" css number"2n" css default" + " css number"1" css default")" css pseudo"::before" css default" {"
+21 402 | css default"\t\t" css property"content" css default": " css string"\"→\"" css default";"
+22 401 | css default"\t}"
+23 401 |
+24 401 | css default"\t" css at-rule":global" css default"(" css selector"body" css default") { " css property"margin" css default": " css number"0" css default"; }"
+25 401 | css default"\t" css selector".card" css default" " css at-rule":global" css default"(" css selector".title" css default") { " css property"font-weight" css default": " css number"700" css default"; }"
+26 401 |
+27 401H | css default"\t" css selector".nested" css default" {"
+28 402 | css default"\t\t" css property"padding" css default": " css number"1rem" css default";"
+29 402 | css default"\t\t" css selector"&" css pseudo":hover" css default" { " css property"opacity" css default": " css number"0.8" css default"; }"
+30 402 | css default"\t\t" css selector".child" css default" { " css property"--size" css default": " css number"2px" css default"; }"
+31 401 | css default"\t}"
+32 401 |
+33 401H | css default"\t" css at-rule"@media" css default" (" css value"max-width" css default": " css number"600px" css default") " css value"and" css default" (" css value"prefers-color-scheme" css default": " css value"dark" css default") {"
+34 402 | css default"\t\t" css selector".card" css default" { " css property"display" css default": " css value"none" css default"; }"
+35 401 | css default"\t}"
+36 401 |
+37 401H | css default"\t" css at-rule"@keyframes" css default" " css value"spin" css default" {"
+38 402 | css default"\t\t" css number"0%" css default" { " css property"transform" css default": " css value"rotate" css default"(" css number"0deg" css default"); }"
+39 402 | css default"\t\t" css number"100%" css default" { " css property"transform" css default": " css value"rotate" css default"(" css number"1turn" css default"); }"
+40 401 | css default"\t}"
+41 400 | tag"</style>"

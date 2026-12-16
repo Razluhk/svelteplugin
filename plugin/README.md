@@ -1,6 +1,6 @@
 # Svelte lexer plugin for Notepad++ (work in progress)
 
-A Notepad++ plugin that makes **Svelte** a language of its own, with a lexer that knows whether it is in the markup, in `<script>` or in `<style>`. Markup, Svelte blocks, expressions and the JavaScript/TypeScript of `<script>` are lexed and fold. Still missing: CSS in `<style>` (one color for now), colors for dark mode, a release. Progress and the next stages: [docs/ROADMAP.md](../docs/ROADMAP.md). Until it is released, use the UDL in the root of this repository.
+A Notepad++ plugin that makes **Svelte** a language of its own, with a lexer that knows whether it is in the markup, in `<script>` or in `<style>`. Markup, Svelte blocks, expressions, the JavaScript/TypeScript of `<script>` and the CSS of `<style>` are lexed and fold. Still missing: colors for dark mode, function list and autocomplete for the new language, a release. Progress and the next stages: [docs/ROADMAP.md](../docs/ROADMAP.md). Until it is released, use the UDL in the root of this repository.
 
 ## Build
 
