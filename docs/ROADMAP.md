@@ -15,18 +15,19 @@ Limits of a UDL:
 - No context: inside `<script>` it cannot behave like JavaScript, inside `<style>` not like CSS
 - Autocomplete works on keywords, it knows nothing about the code
 
-## Phase 2: a lexer plugin (idea, not started)
+## Phase 2: a lexer plugin (in progress)
 
-Coloring each part of a component by its own rules needs a real lexer, and that means a Notepad++ plugin: a DLL written in C++.
+Coloring each part of a component by its own rules needs a real lexer, and that means a Notepad++ plugin: a DLL written in C++. It lives in [`plugin/`](../plugin/README.md) and registers "Svelte" as a language of its own through the Lexilla interface (`GetLexerCount`, `GetLexerName`, `CreateLexer`), like the lexers built into Notepad++.
 
-Rough plan:
+Stages:
 
-1. Start from the official plugin template: https://github.com/npp-plugins/plugintemplate
-2. Write a lexer that tracks where it is (markup, `<script>`, `<style>`) and colors each region by its own rules
-3. Add what a UDL cannot do, for example context-aware autocomplete and snippets
-4. Offer it for Plugin Admin through [nppPluginList](https://github.com/notepad-plus-plus/nppPluginList)
-
-Plugins in C++ worth reading first: [NppExec](https://github.com/d0vgan/nppexec) and [DSpellCheck](https://github.com/Predelnik/DSpellCheck).
+1. Done: the DLL with the plugin and Lexilla exports, an `ILexer5` that describes its 30 styles, the style file `plugins\Config\SvelteLexer.xml`, x64 and x86 builds. Notepad++ 8.9.8 loads it and opens `.svelte` files with it. The lexer still gives every character the default style.
+2. Done: `lexdump`, a test program that loads the DLL like Notepad++, lexes the samples in `plugin/test/samples` and compares with `plugin/test/expected`. It also restarts the lexer at every line, as Scintilla does after an edit, and expects the same result.
+3. Markup: tags, attributes, Svelte blocks and special tags, directives, `{...}` expressions, comments, folding
+4. Script: JavaScript and TypeScript keywords, strings, template literals, regular expressions, numbers (also `1_000`), runes, stores, folding of braces
+5. Style: selectors, properties, values with units, `:global`
+6. Light and dark colors, function list and autocomplete for the new language
+7. Builds for x86, x64 and ARM64 in GitHub Actions, a release, and an entry in Plugins Admin through [nppPluginList](https://github.com/notepad-plus-plus/nppPluginList)
 
 ## Later ideas
 

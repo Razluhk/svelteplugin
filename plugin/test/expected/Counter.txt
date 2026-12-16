@@ -1,0 +1,78 @@
+1 400 | default"<script lang=\"ts\">"
+2 400 | default"\t// Svelte 5 Runes example"
+3 400 | default"\tlet { initial = 0, step = 1 } = $props();"
+4 400 | default"\tlet count = $state(initial);"
+5 400 | default"\tlet doubled = $derived(count * 2);"
+6 400 |
+7 400 | default"\t$effect(() => {"
+8 400 | default"\t\tconsole.log(`Count is now: ${count}`);"
+9 400 | default"\t});"
+10 400 |
+11 400 | default"\tfunction increment() {"
+12 400 | default"\t\tcount += step;"
+13 400 | default"\t}"
+14 400 |
+15 400 | default"\tfunction reset() {"
+16 400 | default"\t\tcount = initial;"
+17 400 | default"\t}"
+18 400 | default"</script>"
+19 400 |
+20 400 | default"<!-- Markup section -->"
+21 400 | default"<div class=\"counter\">"
+22 400 | default"\t<h2>Counter Demo</h2>"
+23 400 |
+24 400 | default"\t{#if count > 10}"
+25 400 | default"\t\t<p class=\"warning\">High count!</p>"
+26 400 | default"\t{:else if count < 0}"
+27 400 | default"\t\t<p class=\"error\">Negative!</p>"
+28 400 | default"\t{:else}"
+29 400 | default"\t\t<p>Normal range</p>"
+30 400 | default"\t{/if}"
+31 400 |
+32 400 | default"\t<button onclick={increment}>"
+33 400 | default"\t\tClicks: {count} (doubled: {doubled})"
+34 400 | default"\t</button>"
+35 400 |
+36 400 | default"\t<button onclick={reset} disabled={count === initial}>"
+37 400 | default"\t\tReset"
+38 400 | default"\t</button>"
+39 400 |
+40 400 | default"\t{#each Array(3) as _, i (i)}"
+41 400 | default"\t\t<span class=\"dot\">•</span>"
+42 400 | default"\t{/each}"
+43 400 |
+44 400 | default"\t{#await fetch('/api/data')}"
+45 400 | default"\t\t<p>Loading...</p>"
+46 400 | default"\t{:then response}"
+47 400 | default"\t\t<p>Got: {response.status}</p>"
+48 400 | default"\t{:catch error}"
+49 400 | default"\t\t<p>Error: {error.message}</p>"
+50 400 | default"\t{/await}"
+51 400 | default"</div>"
+52 400 |
+53 400 | default"<style>"
+54 400 | default"\t.counter {"
+55 400 | default"\t\tpadding: 1rem;"
+56 400 | default"\t\tborder: 1px solid #ccc;"
+57 400 | default"\t\tborder-radius: 8px;"
+58 400 | default"\t}"
+59 400 |
+60 400 | default"\t.warning {"
+61 400 | default"\t\tcolor: orange;"
+62 400 | default"\t\tfont-weight: bold;"
+63 400 | default"\t}"
+64 400 |
+65 400 | default"\t.error {"
+66 400 | default"\t\tcolor: red;"
+67 400 | default"\t}"
+68 400 |
+69 400 | default"\tbutton {"
+70 400 | default"\t\tpadding: 0.5rem 1rem;"
+71 400 | default"\t\tcursor: pointer;"
+72 400 | default"\t}"
+73 400 |
+74 400 | default"\tbutton:disabled {"
+75 400 | default"\t\topacity: 0.5;"
+76 400 | default"\t\tcursor: not-allowed;"
+77 400 | default"\t}"
+78 400 | default"</style>"

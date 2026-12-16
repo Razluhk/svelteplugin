@@ -1,0 +1,33 @@
+// Version resource. Plugins Admin compares the file version with the
+// version of the plugin list entry.
+#include <winres.h>
+#include "Version.h"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION SVELTE_PLUGIN_VERSION_MAJOR, SVELTE_PLUGIN_VERSION_MINOR, SVELTE_PLUGIN_VERSION_PATCH, 0
+ PRODUCTVERSION SVELTE_PLUGIN_VERSION_MAJOR, SVELTE_PLUGIN_VERSION_MINOR, SVELTE_PLUGIN_VERSION_PATCH, 0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_DLL
+ FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName", "Razluhk"
+            VALUE "FileDescription", "Svelte lexer for Notepad++"
+            VALUE "FileVersion", SVELTE_PLUGIN_VERSION
+            VALUE "InternalName", "SvelteLexer"
+            VALUE "LegalCopyright", "MIT License"
+            VALUE "OriginalFilename", "SvelteLexer.dll"
+            VALUE "ProductName", "Svelte for Notepad++"
+            VALUE "ProductVersion", SVELTE_PLUGIN_VERSION
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

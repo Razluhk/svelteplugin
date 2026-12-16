@@ -1,0 +1,12 @@
+; Exports without the decoration that __stdcall adds in 32-bit builds.
+EXPORTS
+    setInfo
+    getName
+    getFuncsArray
+    beNotified
+    messageProc
+    isUnicode
+    GetLexerCount
+    GetLexerName
+    CreateLexer
+    GetLexerFactory
