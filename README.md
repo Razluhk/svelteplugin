@@ -108,7 +108,7 @@ The two UDL files differ only in their colors, the language name and the `darkMo
 
 ## Roadmap
 
-Coloring `<script>` as JavaScript and `<style>` as CSS needs a real lexer, which a UDL cannot provide. See [docs/ROADMAP.md](docs/ROADMAP.md).
+Coloring `<script>` as JavaScript and `<style>` as CSS needs a real lexer, which a UDL cannot provide. That lexer is now a Notepad++ plugin in [`plugin/`](plugin/README.md): it colors markup, script and style each by its own rules and has light and dark colors. It comes as a release for x86, x64 and ARM64 and is on its way into Plugins Admin. See [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Contributing
 

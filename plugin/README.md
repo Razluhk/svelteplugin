@@ -12,6 +12,16 @@ plugin\build.cmd
 
 It builds `SvelteLexer.dll` for x64 and x86 in Release and runs the tests. The DLLs end up in `plugin\build\x64\Release` and `plugin\build\Win32\Release`.
 
+## Release
+
+The version is set in `CMakeLists.txt` (`project(SvelteLexer VERSION ...)`) and becomes the file version of the DLL, which Plugins Admin compares with its list.
+
+1. Push a tag `v<version>`. The workflow `Plugin` builds and tests all three architectures and creates a draft release with `SvelteLexer_x86.zip`, `SvelteLexer_x64.zip`, `SvelteLexer_arm64.zip` and `nppPluginList-entries.json` (the zips' sha256 as `id`)
+2. Publish the draft release
+3. In a fork of [nppPluginList](https://github.com/notepad-plus-plus/nppPluginList): `python plugin\add_to_plugin_list.py nppPluginList-entries.json <clone>` adds or updates the entry in `src\pl.x86.json`, `pl.x64.json` and `pl.arm64.json` at its sorted place, then open a pull request
+
+`package.py zip` packs a single DLL the same way locally (the zip is reproducible), `package.py entries` writes the entries for a folder of zips.
+
 ## Try it
 
 1. Close Notepad++. Remove the Svelte UDL first (`scripts\install.cmd -Uninstall`, or delete `Svelte*.xml` in `userDefineLangs`): when both are installed, Notepad++ opens `.svelte` files with the UDL

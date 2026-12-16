@@ -1,0 +1,92 @@
+# Builds and tests the Svelte lexer plugin for x86, x64 and ARM64 and packs
+# one zip per architecture. A tag v* also creates a draft release with the
+# zips and the entries for Notepad++'s plugin list (nppPluginList).
+name: Plugin
+
+on:
+  push:
+    branches: [master]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86
+            cmake_arch: Win32
+            runner: windows-2022
+          - arch: x64
+            cmake_arch: x64
+            runner: windows-2022
+          # Native ARM64 runner, so the tests run on ARM64 as well.
+          - arch: arm64
+            cmake_arch: ARM64
+            runner: windows-11-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # No -G: CMake takes the newest Visual Studio of the runner image
+      # (windows-11-arm moved from Visual Studio 2022 to 2026 in 2026).
+      - name: Configure
+        run: cmake -S plugin -B build -A ${{ matrix.cmake_arch }}
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Package
+        run: python plugin/package.py zip --arch ${{ matrix.arch }} --dll build/Release/SvelteLexer.dll --out dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SvelteLexer_${{ matrix.arch }}
+          path: dist/SvelteLexer_${{ matrix.arch }}.zip
+          if-no-files-found: error
+
+  release:
+    name: Draft release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Plugin list entries
+        run: |
+          python3 plugin/package.py entries --version "${GITHUB_REF_NAME#v}" --dist dist > dist/nppPluginList-entries.json
+          {
+            echo '### Entries for nppPluginList'
+            echo '```json'
+            cat dist/nppPluginList-entries.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/SvelteLexer_*.zip dist/nppPluginList-entries.json \
+            --draft --title "$GITHUB_REF_NAME" \
+            --notes "Svelte lexer plugin for Notepad++. See CHANGELOG.md. Install: unpack the zip for your Notepad++ (x64, x86 or arm64) into plugins\\SvelteLexer\\ and restart Notepad++."

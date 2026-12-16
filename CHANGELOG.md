@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.4.0] - 2026-12-16
+
+### Added
+- A lexer plugin for Notepad++ (`plugin/`, `SvelteLexer.dll` for x86, x64 and ARM64). It makes Svelte a language of its own and colors each part of a component by its own rules: the markup with Svelte blocks, directives and expressions, the JavaScript and TypeScript of `<script>` and of every expression, and the CSS of `<style>`. Elements, blocks, braces, rules and comments fold. It brings light and dark colors and writes its style file on the first start; `Plugins` > `Svelte` > `Reset colors to the current mode...` writes it again after a switch between light and dark mode
+- Most limits of the UDL do not apply to the plugin: keywords used as names (`class:` in an object, `obj.class`), an apostrophe in text, URLs, `{count}`, numbers such as `1_000`, folding of braces in script
+- A GitHub Actions workflow that builds and tests the plugin for x86, x64 and ARM64 and drafts a release with the zips and the entries for Notepad++'s plugin list
+
+### Known limits of the plugin
+- No function list: Notepad++ binds function list parsers to built-in languages and UDL names only
+- If the Svelte UDL is installed as well, Notepad++ opens `.svelte` files with the UDL. Remove the UDL when you use the plugin
+
 ## [0.3.1] - 2026-12-16
 
 ### Fixed
