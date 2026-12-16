@@ -1,8 +1,8 @@
 # Notepad++ Svelte Support
 
-Syntax highlighting, code folding and autocomplete for **Svelte 5** components (`.svelte`) in Notepad++.
+Syntax highlighting, code folding, autocomplete and a function list for **Svelte 5** components (`.svelte`) in Notepad++.
 
-This is a User Defined Language (UDL): two XML files plus an autocomplete file, not a binary plugin. Nothing to compile, it works with a stock Notepad++.
+This is a User Defined Language (UDL): two XML files plus an autocomplete file and a function list parser, not a binary plugin. Nothing to compile, it works with a stock Notepad++.
 
 | Dark mode | Light mode |
 |---|---|
@@ -19,11 +19,16 @@ This is a User Defined Language (UDL): two XML files plus an autocomplete file, 
 - Tags and components: whatever follows a `<` is a tag (`<div>`, `<Counter>`), so a variable named `form` or `label` stays plain
 - Comments (`//`, `/* */`, `<!-- -->`), strings, numbers (also with CSS units), JavaScript keywords, a few TypeScript keywords (`interface`, `enum`, `readonly`, `satisfies`, ...) and CSS properties
 - Autocomplete file: call tips for the runes, completion for directives, event attributes and keywords
+- Function list (`View` > `Function List`): the functions of the `<script>` block, also `async`, generator and arrow functions bound to a name, and the `{#snippet}` blocks of the markup
 - A dark and a light variant. With both installed, Notepad++ uses the dark one in dark mode and the light one otherwise
 
 Checked with Notepad++ 8.9.8.
 
 ## Installation
+
+### From the UDL Collection
+
+Svelte is part of the official [UDL Collection](https://github.com/notepad-plus-plus/userDefinedLanguages). Install the plugin **CollectionInterface** under `Plugins` > `Plugins Admin`, then pick **Svelte** (and **Svelte Light**) under `Plugins` > `CollectionInterface` > `Download`. It fetches the autocomplete file and the function list along with the language.
 
 ### With the script
 
@@ -36,9 +41,10 @@ cd svelteplugin
 You can also double-click `scripts\install.cmd`. It starts `install.ps1`, which copies
 
 - both UDL files into the `userDefineLangs` folder of your Notepad++ settings, and
-- the autocomplete file into the `autoCompletion` folder next to `notepad++.exe`.
+- the autocomplete file into the `autoCompletion` folder next to `notepad++.exe`, and
+- the function list parser into the `functionList` folder whose `overrideMap.xml` Notepad++ uses (that of your settings if you have one, else that of the Notepad++ folder), with an entry for each variant in `overrideMap.xml`.
 
-The second step needs write access to the Notepad++ folder. If Notepad++ is installed under `Program Files`, start the script from an elevated prompt. Restart Notepad++ afterwards.
+The second and third step need write access to the Notepad++ folder. If Notepad++ is installed under `Program Files`, start the script from an elevated prompt. Restart Notepad++ afterwards.
 
 Options (they work with `install.cmd` and `install.ps1` alike):
 
@@ -53,7 +59,12 @@ Options (they work with `install.cmd` and `install.ps1` alike):
 
 1. Copy `udl\Svelte.xml` and `udl\Svelte-Light.xml` into `%APPDATA%\Notepad++\userDefineLangs`.
 2. Copy `autocomplete\Svelte.xml` into the `autoCompletion` folder next to `notepad++.exe`, once as `Svelte.xml` and once as `Svelte Light.xml`. The file name has to match the name of the language.
-3. Restart Notepad++ and open a `.svelte` file.
+3. Copy `functionList\Svelte_byRazluhk.xml` into the `functionList` folder next to `notepad++.exe` (or into `%APPDATA%\Notepad++\functionList`, if that folder has an `overrideMap.xml`), and add to the `<associationMap>` of that `overrideMap.xml`:
+   ```xml
+   <association id="Svelte_byRazluhk.xml" userDefinedLangName="Svelte"/>
+   <association id="Svelte_byRazluhk.xml" userDefinedLangName="Svelte Light"/>
+   ```
+4. Restart Notepad++ and open a `.svelte` file.
 
 More detail and troubleshooting: [docs/INSTALL.md](docs/INSTALL.md).
 

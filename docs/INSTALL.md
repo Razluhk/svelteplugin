@@ -15,6 +15,7 @@ What the script does:
 1. It looks for the Notepad++ folder (registry, then `Program Files`) and for the settings folder (`%APPDATA%\Notepad++`, or the Notepad++ folder for a portable copy).
 2. It copies `udl\Svelte.xml` and `udl\Svelte-Light.xml` into `userDefineLangs` in the settings folder.
 3. It copies `autocomplete\Svelte.xml` into `autoCompletion` in the Notepad++ folder, as `Svelte.xml` and as `Svelte Light.xml`.
+4. It copies `functionList\Svelte_byRazluhk.xml` into the `functionList` folder whose `overrideMap.xml` Notepad++ reads (the one in the settings folder if it exists, else the one in the Notepad++ folder) and adds an `<association>` line for each variant there. Comments and layout of the file stay as they are, and `-Uninstall` removes exactly these lines.
 
 It does not close Notepad++. Restart it yourself, the files are read at startup.
 
@@ -51,6 +52,17 @@ After the restart `.svelte` files use the language **Svelte** in dark mode and *
 4. Restart Notepad++
 5. Switch it on: `Settings` > `Preferences` > `Auto-Completion` > **Enable auto-completion on each input**, with function completion included
 
+### Step 3: Function list
+
+1. Find the `functionList` folder that holds the `overrideMap.xml` Notepad++ reads: `%APPDATA%\Notepad++\functionList` if it has one, else the `functionList` folder next to `notepad++.exe`
+2. Copy `functionList\Svelte_byRazluhk.xml` into it
+3. Open `overrideMap.xml` there and add these two lines inside `<associationMap>`:
+   ```xml
+   <association id="Svelte_byRazluhk.xml" userDefinedLangName="Svelte"/>
+   <association id="Svelte_byRazluhk.xml" userDefinedLangName="Svelte Light"/>
+   ```
+4. Restart Notepad++ and open `View` > `Function List`
+
 ## Troubleshooting
 
 **The language does not show up**
@@ -64,6 +76,9 @@ The UDL sets text colors only. Background and font come from your theme, and the
 
 **Autocomplete does not trigger**
 It has to be enabled under `Settings` > `Preferences` > `Auto-Completion`. The file has to be in the `autoCompletion` folder next to `notepad++.exe` and named like the language. The runes are offered only if `$` is a word character (`Settings` > `Preferences` > `Delimiter`); the call tips appear without that.
+
+**The function list stays empty**
+The parser is found through `overrideMap.xml`. If `%APPDATA%\Notepad++\functionList\overrideMap.xml` exists, Notepad++ ignores the one next to `notepad++.exe`, so the entries have to be in the first one. The names in `userDefinedLangName` have to match the language names exactly (`Svelte`, `Svelte Light`).
 
 **`<script>` and `<style>` are not colored like JavaScript and CSS files**
 That is a limit of a UDL: one set of rules for the whole file. See [ROADMAP.md](ROADMAP.md).

@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [0.3.1] - 2026-12-15
+## [0.3.1] - 2026-12-16
 
 ### Fixed
 - Fold markers sat one line too low in files with LF line ends, below any block comment (`<!-- -->` or `/* */`) that closed at the end of a line. Notepad++ counts such a line twice. The block comments are now defined as delimiters with the comment style, which avoids that
@@ -12,6 +12,7 @@ All notable changes to this project will be documented in this file.
 - `grid-template-columns`, a `style="..."` attribute and the words `script`, `style` and `template` in text no longer get the color of the script tag. `context` is no longer colored either, because it is a common variable name (`lang` and `module` still are)
 
 ### Added
+- A function list for `View` > `Function List`: functions of the `<script>` block (also `async`, generator and named arrow functions) and `{#snippet}` blocks. `install.ps1` copies the parser and registers it in `overrideMap.xml` for both variants, `-Uninstall` takes both out again
 - More CSS units for numbers: viewport units (`dvh`, `svh`, `lvw`, ...), container units (`cqw`, `cqh`, ...), `cm`, `mm`, `in`, `pc`, `lh`, `rlh`, `ex`, `rad` and `turn`
 - The `let:` directive
 

@@ -7,7 +7,8 @@
     Copies the UDL files into the userDefineLangs folder of the Notepad++
     settings and the autocomplete file into the autoCompletion folder next
     to notepad++.exe. Notepad++ reads both at startup, so restart it
-    afterwards.
+    afterwards. The function list parser goes into the functionList folder
+    whose overrideMap.xml Notepad++ uses, and gets an entry there.
 
 .PARAMETER Theme
     'Both' (default), 'Dark' or 'Light'. With both variants installed,
@@ -51,6 +52,9 @@ $Variants = @(
     @{ Theme = 'Light'; Source = 'udl\Svelte-Light.xml'; Udl = 'Svelte-Light.udl.xml'; AutoComplete = 'Svelte Light.xml' }
 )
 $AutoCompleteSource = Join-Path $RepoRoot 'autocomplete\Svelte.xml'
+$FunctionListFile = 'Svelte_byRazluhk.xml'
+$FunctionListSource = Join-Path $RepoRoot "functionList\$FunctionListFile"
+$UdlNames = @{ Dark = 'Svelte'; Light = 'Svelte Light' }
 
 function Find-NppDir {
     $candidates = @()
@@ -91,6 +95,49 @@ function Copy-Checked([string]$Source, [string]$Target) {
     } catch {
         $script:Failed++
         Write-Warning "Could not write $Target (try an elevated PowerShell): $($_.Exception.Message)"
+    }
+}
+
+# Notepad++ takes overrideMap.xml from the functionList folder of the settings
+# when it has one, else from the Notepad++ folder, and looks for a parser file
+# in the settings first. The parser goes next to the map that is in use.
+function Find-FunctionListDir {
+    $candidates = @(Join-Path $ConfigDir 'functionList')
+    if ($NppDir) { $candidates += Join-Path $NppDir 'functionList' }
+    foreach ($dir in $candidates) {
+        if (Test-Path -LiteralPath (Join-Path $dir 'overrideMap.xml')) { return $dir }
+    }
+    return $null
+}
+
+# Rewrites the associations of the Svelte parser in overrideMap.xml as text,
+# so the comments and the layout of the file stay as they are.
+function Set-FunctionListMap([string]$MapPath, [string[]]$LangNames) {
+    try {
+        $bytes = [IO.File]::ReadAllBytes($MapPath)
+        $hasBom = $bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF
+        $text = [Text.Encoding]::UTF8.GetString($bytes)
+        if ($hasBom) { $text = $text.Substring(1) }
+        $newline = if ($text.Contains("`r`n")) { "`r`n" } else { "`n" }
+
+        $pattern = '(?m)^[ \t]*<association id="' + [regex]::Escape($FunctionListFile) + '"[^\r\n]*\r?\n'
+        $text = [regex]::Replace($text, $pattern, '')
+        if ($LangNames.Count -gt 0) {
+            $close = $text.IndexOf('</associationMap>')
+            if ($close -lt 0) { throw 'no </associationMap> in the file' }
+            $lineStart = $text.LastIndexOf("`n", $close) + 1
+            $lines = foreach ($name in $LangNames) {
+                "`t`t`t<association id=""$FunctionListFile"" userDefinedLangName=""$name""/>$newline"
+            }
+            $text = $text.Insert($lineStart, ($lines -join ''))
+        }
+
+        $encoding = New-Object Text.UTF8Encoding($hasBom)
+        [IO.File]::WriteAllText($MapPath, $text, $encoding)
+        Write-Host "[OK] Updated: $MapPath" -ForegroundColor Green
+    } catch {
+        $script:Failed++
+        Write-Warning "Could not update $MapPath (try an elevated PowerShell): $($_.Exception.Message)"
     }
 }
 
@@ -137,6 +184,22 @@ foreach ($variant in $Variants) {
             Remove-IfPresent $autoCompleteTarget
         }
     }
+}
+
+$FunctionListDir = Find-FunctionListDir
+if ($FunctionListDir) {
+    $langNames = @(foreach ($variant in $Variants) {
+        if ((-not $Uninstall) -and ($Theme -in 'Both', $variant.Theme)) { $UdlNames[$variant.Theme] }
+    })
+    $functionListTarget = Join-Path $FunctionListDir $FunctionListFile
+    if ($langNames.Count -gt 0) {
+        Copy-Checked $FunctionListSource $functionListTarget
+    } else {
+        Remove-IfPresent $functionListTarget
+    }
+    Set-FunctionListMap (Join-Path $FunctionListDir 'overrideMap.xml') $langNames
+} else {
+    Write-Warning 'functionList\overrideMap.xml not found: skipping the function list. Pass -NppDir to set the Notepad++ folder.'
 }
 
 # Versions up to 0.1.0 put the autocomplete file here when they did not find

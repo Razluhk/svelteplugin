@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 import sys, glob
 
 errors = 0
-for f in sorted(glob.glob('udl/*.xml') + glob.glob('autocomplete/*.xml')):
+for f in sorted(glob.glob('udl/*.xml') + glob.glob('autocomplete/*.xml') + glob.glob('functionList/*.xml')):
     try:
         ET.parse(f)
         print(f'ok    {f}')
