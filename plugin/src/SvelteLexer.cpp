@@ -95,7 +95,7 @@ constexpr const char *kRunes[] = {
     "$state", "$derived", "$effect", "$props", "$bindable", "$inspect", "$host", nullptr};
 
 constexpr const char *kRuneMembers[] = {
-    "raw", "snapshot", "by", "pre", "root", "tracking", "pending", "trace", "with", "id", nullptr};
+    "raw", "snapshot", "eager", "by", "pre", "root", "tracking", "pending", "trace", "with", "id", nullptr};
 
 constexpr const char *kDirectives[] = {
     "bind", "on", "use", "transition", "in", "out", "animate", "class", "style", "let", nullptr};
@@ -381,6 +381,20 @@ private:
         if (c == '"' || c == '\'') {
             Set(1, AttrValue);
             Push(Ctx::AttrValue, static_cast<uint8_t>(c));
+            return;
+        }
+        // Svelte 5.53 allows JavaScript comments between attributes: "//" up
+        // to the end of the line and "/* ... */", also over several lines.
+        if (c == '/' && Ch(1) == '/') {
+            size_t p = i_;
+            while (p < n_ && !IsEol(s_[p])) ++p;
+            Set(p - i_, JsComment);
+            return;
+        }
+        if (c == '/' && Ch(1) == '*') {
+            Set(2, JsComment);
+            Push(Ctx::JsComment);
+            LevelUp();
             return;
         }
         if (c == '{') {

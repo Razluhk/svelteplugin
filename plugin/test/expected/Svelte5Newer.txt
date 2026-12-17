@@ -1,0 +1,28 @@
+1 400H | tag"<script" default" " attribute"lang" default"=" attribute value"\"ts\"" tag">"
+2 401 | script default"\t" script comment"// Syntax from Svelte 5.30 to 5.61"
+3 401 | script default"\t" script keyword"let" script default" count " script operator"=" script default" " rune"$state" script operator"(" script number"0" script operator");"
+4 401 | script default"\t" script keyword"let" script default" latest " script operator"=" script default" " rune"$state.eager" script operator"(" script default"count" script operator");"
+5 400 | tag"</script>"
+6 400 |
+7 400H | tag"<button"
+8 401 | default"\t" script comment"// comments between attributes (5.53), even with > or \"quotes\" in them"
+9 401 | default"\t" attribute"onclick" default"=" expression brace"{" script operator"()" script default" " script operator"=>" script default" count" script operator"++" expression brace"}"
+10 401H | default"\t" script comment"/* a block comment"
+11 401 | script comment"\t   over two lines */"
+12 401 | default"\t" attribute"class" default"=" attribute value"\"primary\""
+13 400 | default"\t" attribute"disabled" default"=" expression brace"{" script default"count " script operator">" script default" " script number"9" expression brace"}" default" " script comment"/* before the end */" default" " tag">" default"click me" tag"</button>"
+14 400 |
+15 400 | tag"<input" default" " script comment"// one more"
+16 400 | default"\t" directive"bind:" attribute"value" default"=" expression brace"{" script default"count" expression brace"}" default" " tag"/>"
+17 400 |
+18 400H | block"{#each" script default" " script operator"[" script number"1" script operator"," script default" " script number"2" script operator"]" script default" " script keyword"as" script default" n" block"}"
+19 401 | default"\t" expression brace"{" script keyword"const" script default" doubled " script operator"=" script default" n " script operator"*" script default" " script number"2" expression brace"}"
+20 401 | default"\t" expression brace"{" script keyword"let" script default" label " script operator"=" script default" " script template"`#" script operator"${" script default"n" script operator"}" script template"`" expression brace"}"
+21 401 | default"\t" tag"<p>" expression brace"{" script default"label" expression brace"}" default": " expression brace"{" script default"doubled" expression brace"}" default" " expression brace"{" script default"latest" expression brace"}" tag"</p>"
+22 400 | block"{/each}"
+23 400 |
+24 400H | block"{#snippet" script default" row" script operator"<" script default"T" script operator">(" script default"item" script operator":" script default" T" script operator")" block"}"
+25 401 | default"\t" tag"<li>" expression brace"{" script default"item" expression brace"}" tag"</li>"
+26 400 | block"{/snippet}"
+27 400 |
+28 400 | tag"<a" default" " attribute"href" default"=" attribute value"//example.com/path" tag">" default"unquoted value with slashes" tag"</a>"

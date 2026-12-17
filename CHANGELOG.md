@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.4.1] - 2026-12-17
+
+### Added
+- Comments between attributes, which Svelte allows since 5.53: `//` to the end of the line and `/* ... */`, also over several lines. Before, each word of such a comment got the color of an attribute
+- `$state.eager` (Svelte 5.41) is colored as a rune like `$state.raw`
+- A test sample with syntax from Svelte 5.30 to 5.61 (`plugin/test/samples/Svelte5Newer.svelte`)
+
 ## [0.4.0] - 2026-12-16
 
 ### Added
