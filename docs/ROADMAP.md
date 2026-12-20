@@ -15,7 +15,7 @@ Limits of a UDL:
 - No context: inside `<script>` it cannot behave like JavaScript, inside `<style>` not like CSS
 - Autocomplete works on keywords, it knows nothing about the code
 
-## Phase 2: a lexer plugin (in progress)
+## Phase 2: a lexer plugin, done
 
 Coloring each part of a component by its own rules needs a real lexer, and that means a Notepad++ plugin: a DLL written in C++. It lives in [`plugin/`](../plugin/README.md) and registers "Svelte" as a language of its own through the Lexilla interface (`GetLexerCount`, `GetLexerName`, `CreateLexer`), like the lexers built into Notepad++.
 
@@ -27,7 +27,7 @@ Stages:
 4. Done: script, in `<script>` and in every expression. JavaScript and TypeScript keywords (not after a `.`, not as a name in front of `:`), strings, template literals with nested `${...}`, regular expressions told apart from division, numbers (`1_000`, `0x1F`, `2.5e3`, `10n`), runes with their members (`$state.raw`, `$derived.by`), stores, block comments. `</script>` ends the region wherever it stands, as in HTML.
 5. Done: style. Selectors with classes, ids, attributes and combinators, pseudo classes and elements, `:global(...)`, at-rules with their prelude (`@media`, `@keyframes`, `@import`), properties and custom properties, values, numbers with unit or `%`, hex colors, `!important`, strings, `url(...)` without quotes, comments, nested rules (`&:hover { }`). Folding of rules and comments.
 6. Done: light and dark colors. The plugin writes its style file on the first start, for the mode Notepad++ is in, and `Plugins` > `Svelte` > `Reset colors to the current mode...` writes it again. Every style sets both colors, because Notepad++ shows a style without `fgColor` in white. Autocomplete works with the existing file, found by the language name. A function list is not possible for a plugin language: Notepad++ binds parsers only to built-in language numbers and UDL names.
-7. Prepared: `.github/workflows/plugin.yml` builds and tests x86 and x64 on `windows-2022` and ARM64 natively on `windows-11-arm`, packs one zip per architecture (`plugin/package.py`) and drafts a release on a `v*` tag, with the entries for [nppPluginList](https://github.com/notepad-plus-plus/nppPluginList) attached. `plugin/add_to_plugin_list.py` puts those entries into a clone of nppPluginList. The x86 and x64 zips pass nppPluginList's own `validator.py`. Open: the first run on GitHub, the release and the pull request to nppPluginList
+7. Done: `.github/workflows/plugin.yml` builds and tests x86 and x64 on `windows-2022` and ARM64 natively on `windows-11-arm`, packs one zip per architecture (`plugin/package.py`) and drafts a release on a `v*` tag, with the entries for [nppPluginList](https://github.com/notepad-plus-plus/nppPluginList) attached. `plugin/add_to_plugin_list.py` puts those entries into a clone of nppPluginList. The zips pass nppPluginList's own `validator.py`. The plugin is released since 0.4.0 and in the plugin list since 2026-12-19 ([nppPluginList#1339](https://github.com/notepad-plus-plus/nppPluginList/pull/1339))
 
 ## Later ideas
 
