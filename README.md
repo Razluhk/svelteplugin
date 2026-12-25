@@ -4,50 +4,50 @@
 [![Latest release](https://img.shields.io/github/v/release/Razluhk/svelteplugin)](https://github.com/Razluhk/svelteplugin/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-**Open a `.svelte` file in Notepad++ and see it in color.** Svelte 5 with runes, blocks and snippets, light and dark, with code folding.
+**Notepad++ has no idea what a `.svelte` file is. Let's fix that.** You get Svelte 5 in color, runes and snippets included, light or dark. And you can fold away what's in your way.
 
 | Dark mode | Light mode |
 |---|---|
 | ![A Svelte component in Notepad++ with the plugin, dark mode: script, markup and style each in their own colors](docs/plugin-dark.png) | ![The same component in light mode](docs/plugin-light.png) |
 
-This is the plugin with [`Tip.svelte`](samples/Tip.svelte). There is also a variant without a DLL, the UDL, which [looks like this](docs/UDL.md).
+That's the plugin with [`Tip.svelte`](samples/Tip.svelte). Don't want a DLL? There's a UDL too, [it looks like this](docs/UDL.md).
 
-## Which one do I need?
+## Plugin or UDL?
 
-There are two forms. Take the **plugin**, unless you want the function list or nothing binary on your machine.
+Short answer: take the **plugin**. Go for the **UDL** (User Defined Language) if you want the function list, or no DLL on your machine.
 
-| | Plugin | UDL (User Defined Language) |
+| | Plugin | UDL |
 |---|---|---|
-| What it is | a DLL for x86, x64 and ARM64 | XML files, nothing binary |
-| `<script>` and `<style>` | colored as JavaScript/TypeScript and as CSS | share one set of words with the markup, see [known limits](docs/UDL.md#known-limits) |
-| Folding | elements, Svelte blocks, braces, CSS rules, comments | Svelte blocks |
-| Light and dark | both built in, switched from the `Plugins` menu | two variants, Notepad++ picks the one for its mode |
+| What it is | a small DLL for x64, x86 and ARM64 | just XML files |
+| `<script>` and `<style>` | colored like real JavaScript/TypeScript and CSS | one word list for everything, so it has [some quirks](docs/UDL.md#known-limits) |
+| What folds | elements, Svelte blocks, braces, CSS rules, comments | Svelte blocks |
+| Light and dark | both, you switch in the `Plugins` menu | both, Notepad++ picks the right one |
 | Autocomplete | yes, with one extra file | yes |
-| Function list | no, Notepad++ cannot bind one to a plugin's language | yes |
-| Notepad++ | 8.4 or newer, checked with 8.9.8 | checked with 8.9.8 |
+| Function list | no, Notepad++ can't do that for plugins | yes |
+| Notepad++ | 8.4 and up, tested with 8.9.8 | tested with 8.9.8 |
 
-Do not install both: Notepad++ would open `.svelte` files with the UDL.
+Pick one, not both. If both are there, the UDL wins.
 
-## Plugin
+## Get the plugin
 
-**From Plugins Admin:** open `Plugins` > `Plugins Admin`, search for **Svelte** and install it. The list ships with Notepad++ and Svelte joined it on 2026-12-19. If it does not show up yet, update Notepad++ or install by hand.
+**The easy way:** open `Plugins` > `Plugins Admin`, search for **Svelte**, install, done.
 
-**By hand:**
+Can't find it? Svelte joined the list on 2026-12-19, and the list comes with Notepad++. Update Notepad++, or do it by hand:
 
-1. Close Notepad++. If you use the Svelte UDL, [remove it](docs/INSTALL.md#uninstall) first.
-2. Download the zip for your Notepad++ from the [latest release](https://github.com/Razluhk/svelteplugin/releases/latest). `?` > `Debug Info...` tells you whether it is x64, x86 or ARM64.
-3. Unpack it into `<Notepad++ folder>\plugins\SvelteLexer\`, so that `SvelteLexer.dll` lies in that folder.
-4. Start Notepad++ and open a `.svelte` file.
+1. Close Notepad++. Already using the Svelte UDL? [Remove it](docs/INSTALL.md#uninstall) first.
+2. Grab the zip for your Notepad++ from the [latest release](https://github.com/Razluhk/svelteplugin/releases/latest). Not sure which one? `?` > `Debug Info...` tells you.
+3. Unpack it into `<Notepad++ folder>\plugins\SvelteLexer\`, so `SvelteLexer.dll` sits right in there.
+4. Start Notepad++ and open a `.svelte` file. That's it.
 
-**Good to know:**
+**Good to know**
 
-- Notepad++ does not switch the colors of a plugin's language with its theme. After switching between light and dark mode, use `Plugins` > `Svelte` > `Reset colors to the current mode...` and restart Notepad++.
-- For autocomplete, copy `autocomplete\Svelte.xml` of this repository into the `autoCompletion` folder next to `notepad++.exe`.
-- To remove the plugin, use the `Installed` tab of Plugins Admin, or close Notepad++ and delete the folder `plugins\SvelteLexer`. Your colors stay in `plugins\Config\SvelteLexer.xml` in the Notepad++ settings.
+- **Switched between light and dark?** Hit `Plugins` > `Svelte` > `Reset colors to the current mode...` and restart Notepad++. It doesn't do that by itself for plugins.
+- **Want autocomplete?** Copy `autocomplete\Svelte.xml` from this repo into the `autoCompletion` folder next to `notepad++.exe`.
+- **Want it gone?** Remove it in Plugins Admin under `Installed`, or close Notepad++ and delete `plugins\SvelteLexer`. Your colors stay in `plugins\Config\SvelteLexer.xml` in the Notepad++ settings.
 
-## UDL
+## Get the UDL
 
-**From the UDL Collection:** install the plugin **CollectionInterface** in Plugins Admin, then pick **Svelte** and **Svelte Light** under `Plugins` > `CollectionInterface` > `Download`.
+**The easy way:** install **CollectionInterface** from Plugins Admin, then pick **Svelte** and **Svelte Light** under `Plugins` > `CollectionInterface` > `Download`.
 
 **With the script:**
 
@@ -57,14 +57,16 @@ cd svelteplugin
 .\scripts\install.cmd
 ```
 
-Restart Notepad++ afterwards. Options, the way by hand, uninstalling and troubleshooting are in [docs/INSTALL.md](docs/INSTALL.md), everything the UDL colors and its limits in [docs/UDL.md](docs/UDL.md).
+Restart Notepad++ and you're set.
 
-## Feedback and code
+Something not working, or you'd rather copy the files yourself? [docs/INSTALL.md](docs/INSTALL.md) has you covered. What the UDL colors, and where it gives up: [docs/UDL.md](docs/UDL.md).
 
-A missing keyword or a wrong color? [Open an issue](https://github.com/Razluhk/svelteplugin/issues/new/choose) with a few lines of Svelte that show it. Pull requests are welcome, [CONTRIBUTING.md](CONTRIBUTING.md) says how to build and test.
+## Wrong color? Missing keyword?
 
-To try the colors, open [`Tip.svelte`](samples/Tip.svelte), [`Counter.svelte`](samples/Counter.svelte) or [`TodoList.svelte`](samples/TodoList.svelte). How the plugin works inside is in [plugin/README.md](plugin/README.md), what is done and what may come in [docs/ROADMAP.md](docs/ROADMAP.md).
+[Tell me](https://github.com/Razluhk/svelteplugin/issues/new/choose) and paste a few lines of Svelte that show it. Want to fix it yourself? Even better, [CONTRIBUTING.md](CONTRIBUTING.md) shows you how to build and test.
+
+Just want to look around? Try [`Tip.svelte`](samples/Tip.svelte), [`Counter.svelte`](samples/Counter.svelte) and [`TodoList.svelte`](samples/TodoList.svelte), see [how the plugin works inside](plugin/README.md), or [what might come next](docs/ROADMAP.md).
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Inspired by the language packs of the official [UDL Collection](https://github.com/notepad-plus-plus/userDefinedLanguages). The colors of the UDL follow VS Code Dark+ and Light+.
+[MIT](LICENSE). Inspired by the language packs in the official [UDL Collection](https://github.com/notepad-plus-plus/userDefinedLanguages). The UDL borrows its colors from VS Code Dark+ and Light+.

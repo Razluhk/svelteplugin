@@ -1,6 +1,6 @@
 # Installing the UDL
 
-This page is about the UDL. The plugin is installed from Plugins Admin or by hand, see the [README](../README.md#plugin). Use one of the two, not both.
+This page is about the UDL. The plugin is installed from Plugins Admin or by hand, see the [README](../README.md#get-the-plugin). Use one of the two, not both.
 
 ## From the UDL Collection
 
@@ -95,4 +95,4 @@ It has to be enabled under `Settings` > `Preferences` > `Auto-Completion`. The f
 The parser is found through `overrideMap.xml`. If `%APPDATA%\Notepad++\functionList\overrideMap.xml` exists, Notepad++ ignores the one next to `notepad++.exe`, so the entries have to be in the first one. The names in `userDefinedLangName` have to match the language names exactly (`Svelte`, `Svelte Light`).
 
 **`<script>` and `<style>` are not colored like JavaScript and CSS files**
-That is a limit of a UDL: one set of rules for the whole file. See the [known limits](UDL.md#known-limits), or use the [plugin](../README.md#plugin).
+That is a limit of a UDL: one set of rules for the whole file. See the [known limits](UDL.md#known-limits), or use the [plugin](../README.md#get-the-plugin).
