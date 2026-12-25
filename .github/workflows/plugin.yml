@@ -83,10 +83,25 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
+      # The text of the release is this version's part of CHANGELOG.md, plus
+      # how to install it. Fails if the version has no part there.
+      - name: Release notes
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v head="## [$version]" 'index($0, head) == 1 { on = 1; next } /^## \[/ { on = 0 } on' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md || { echo "CHANGELOG.md has no part for $version"; exit 1; }
+          cat >> notes.md <<'EOF'
+
+          ### Install
+
+          In Notepad++, open `Plugins` > `Plugins Admin` and search for **Svelte**. A new version shows up there once the plugin list is updated.
+
+          By hand: close Notepad++, unpack the zip that matches it (x64, x86 or arm64) into `plugins\SvelteLexer\` and start it again.
+          EOF
+
       - name: Create draft release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" dist/SvelteLexer_*.zip dist/nppPluginList-entries.json \
-            --draft --title "$GITHUB_REF_NAME" \
-            --notes "Svelte lexer plugin for Notepad++. See CHANGELOG.md. Install: unpack the zip for your Notepad++ (x64, x86 or arm64) into plugins\\SvelteLexer\\ and restart Notepad++."
+            --draft --title "$GITHUB_REF_NAME" --notes-file notes.md

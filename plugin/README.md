@@ -16,6 +16,8 @@ It builds `SvelteLexer.dll` for x64 and x86 in Release and runs the tests. The D
 
 The version is set in `CMakeLists.txt` (`project(SvelteLexer VERSION ...)`) and becomes the file version of the DLL, which Plugins Admin compares with its list.
 
+The text of the release is the part of `CHANGELOG.md` for this version. Start that part with one plain sentence that says what users get, the lists come after it.
+
 1. Push a tag `v<version>`. The workflow `Plugin` builds and tests all three architectures and creates a draft release with `SvelteLexer_x86.zip`, `SvelteLexer_x64.zip`, `SvelteLexer_arm64.zip` and `nppPluginList-entries.json` (the zips' sha256 as `id`)
 2. Publish the draft release
 3. In a fork of [nppPluginList](https://github.com/notepad-plus-plus/nppPluginList): `python plugin\add_to_plugin_list.py nppPluginList-entries.json <clone>` adds or updates the entry in `src\pl.x86.json`, `pl.x64.json` and `pl.arm64.json` at its sorted place, then open a pull request
