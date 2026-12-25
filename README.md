@@ -33,7 +33,7 @@ Here's the plugin with a whole file:
 |---|---|
 | ![A Svelte component in Notepad++ with the plugin, dark mode: script, markup and style each in their own colors](docs/plugin-dark.png) | ![The same component in light mode](docs/plugin-light.png) |
 
-## Get the plugin
+## Install the plugin
 
 **The easy way:** open `Plugins` > `Plugins Admin`, search for **Svelte**, install, done.
 
@@ -44,13 +44,13 @@ Can't find it? Svelte joined the list on 2026-12-19, and the list comes with Not
 3. Unpack it into `<Notepad++ folder>\plugins\SvelteLexer\`, so `SvelteLexer.dll` sits right in there.
 4. Start Notepad++ and open a `.svelte` file. That's it.
 
-**Good to know**
+**Once it's running**
 
 - **Switched between light and dark?** Hit `Plugins` > `Svelte` > `Reset colors to the current mode...` and restart Notepad++. It doesn't do that by itself for plugins.
 - **Want autocomplete?** Copy `autocomplete\Svelte.xml` from this repo into the `autoCompletion` folder next to `notepad++.exe`.
 - **Want it gone?** Remove it in Plugins Admin under `Installed`, or close Notepad++ and delete `plugins\SvelteLexer`. Your colors stay in `plugins\Config\SvelteLexer.xml` in the Notepad++ settings.
 
-## Get the UDL
+## Install the UDL
 
 **The easy way:** install **CollectionInterface** from Plugins Admin, then pick **Svelte** and **Svelte Light** under `Plugins` > `CollectionInterface` > `Download`.
 

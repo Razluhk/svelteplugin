@@ -1,6 +1,6 @@
 # The UDL: what it colors, and its limits
 
-The UDL (User Defined Language) is the variant without a DLL: two XML files, an autocomplete file and a function list parser. How to install it: [INSTALL.md](INSTALL.md). For JavaScript in `<script>` and CSS in `<style>` by their own rules, use the [plugin](../README.md#get-the-plugin).
+The UDL (User Defined Language) is the variant without a DLL: two XML files, an autocomplete file and a function list parser. How to install it: [INSTALL.md](INSTALL.md). For JavaScript in `<script>` and CSS in `<style>` by their own rules, use the [plugin](../README.md#install-the-plugin).
 
 | Dark mode | Light mode |
 |---|---|
