@@ -8,9 +8,9 @@
 
 | Dark mode | Light mode |
 |---|---|
-| ![A Svelte component in Notepad++ in dark mode](docs/screenshot-dark.png) | ![The same component in light mode](docs/screenshot-light.png) |
+| ![A Svelte component in Notepad++ with the plugin, dark mode: script, markup and style each in their own colors](docs/plugin-dark.png) | ![The same component in light mode](docs/plugin-light.png) |
 
-The screenshots show the UDL, one of the two forms below.
+This is the plugin with [`Tip.svelte`](samples/Tip.svelte). There is also a variant without a DLL, the UDL, which [looks like this](docs/UDL.md).
 
 ## Which one do I need?
 
@@ -63,7 +63,7 @@ Restart Notepad++ afterwards. Options, the way by hand, uninstalling and trouble
 
 A missing keyword or a wrong color? [Open an issue](https://github.com/Razluhk/svelteplugin/issues/new/choose) with a few lines of Svelte that show it. Pull requests are welcome, [CONTRIBUTING.md](CONTRIBUTING.md) says how to build and test.
 
-To try the colors, open [`Counter.svelte`](samples/Counter.svelte) or [`TodoList.svelte`](samples/TodoList.svelte). How the plugin works inside is in [plugin/README.md](plugin/README.md), what is done and what may come in [docs/ROADMAP.md](docs/ROADMAP.md).
+To try the colors, open [`Tip.svelte`](samples/Tip.svelte), [`Counter.svelte`](samples/Counter.svelte) or [`TodoList.svelte`](samples/TodoList.svelte). How the plugin works inside is in [plugin/README.md](plugin/README.md), what is done and what may come in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## License
 

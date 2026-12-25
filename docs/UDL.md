@@ -2,6 +2,10 @@
 
 The UDL (User Defined Language) is the variant without a DLL: two XML files, an autocomplete file and a function list parser. How to install it: [INSTALL.md](INSTALL.md). For JavaScript in `<script>` and CSS in `<style>` by their own rules, use the [plugin](../README.md#plugin).
 
+| Dark mode | Light mode |
+|---|---|
+| ![A Svelte component in Notepad++ with the UDL in dark mode](screenshot-dark.png) | ![The same component in light mode](screenshot-light.png) |
+
 ## Features
 
 - Runes: `$state`, `$derived`, `$effect`, `$props`, `$bindable`, `$inspect`, `$host` and their variants (`$state.raw`, `$derived.by`, ...), also with a type argument (`$state<Item[]>`)
