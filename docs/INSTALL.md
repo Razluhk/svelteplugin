@@ -1,4 +1,10 @@
-# Installation Guide
+# Installing the UDL
+
+This page is about the UDL. The plugin is installed from Plugins Admin or by hand, see the [README](../README.md#plugin). Use one of the two, not both.
+
+## From the UDL Collection
+
+Svelte is part of the official [UDL Collection](https://github.com/notepad-plus-plus/userDefinedLanguages). Install the plugin **CollectionInterface** under `Plugins` > `Plugins Admin`, then pick **Svelte** (and **Svelte Light**) under `Plugins` > `CollectionInterface` > `Download`. It fetches the autocomplete file and the function list along with the language.
 
 ## With the script
 
@@ -28,7 +34,7 @@ Options:
 .\scripts\install.cmd -Uninstall                   # remove the files again
 ```
 
-If Notepad++ is installed under `Program Files`, the autocomplete step needs an elevated prompt. Without it the script installs the highlighting, warns about the autocomplete file and ends with exit code 1.
+If Notepad++ is installed under `Program Files`, the autocomplete step needs an elevated prompt, and so does the function list step when it writes next to `notepad++.exe`. Without it the script installs the highlighting, warns about the autocomplete file and ends with exit code 1.
 
 ## By hand
 
@@ -63,6 +69,14 @@ After the restart `.svelte` files use the language **Svelte** in dark mode and *
    ```
 4. Restart Notepad++ and open `View` > `Function List`
 
+## Uninstall
+
+```powershell
+.\scripts\install.cmd -Uninstall
+```
+
+Installed by hand: delete the files you copied and take the two `<association>` lines out of `overrideMap.xml` again.
+
 ## Troubleshooting
 
 **The language does not show up**
@@ -81,4 +95,4 @@ It has to be enabled under `Settings` > `Preferences` > `Auto-Completion`. The f
 The parser is found through `overrideMap.xml`. If `%APPDATA%\Notepad++\functionList\overrideMap.xml` exists, Notepad++ ignores the one next to `notepad++.exe`, so the entries have to be in the first one. The names in `userDefinedLangName` have to match the language names exactly (`Svelte`, `Svelte Light`).
 
 **`<script>` and `<style>` are not colored like JavaScript and CSS files**
-That is a limit of a UDL: one set of rules for the whole file. See [ROADMAP.md](ROADMAP.md).
+That is a limit of a UDL: one set of rules for the whole file. See the [known limits](UDL.md#known-limits), or use the [plugin](../README.md#plugin).

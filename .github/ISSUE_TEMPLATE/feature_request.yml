@@ -1,0 +1,26 @@
+name: Idea
+description: Svelte syntax that is missing, or something that would make the plugin or the UDL nicer to use.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you like to have
+      description: What are you doing in Notepad++, and what gets in your way today?
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Example
+      description: For new syntax, a few lines of Svelte and a link to the Svelte docs.
+      render: svelte
+  - type: dropdown
+    id: variant
+    attributes:
+      label: For which variant
+      options:
+        - Plugin
+        - UDL
+        - both
+        - not sure

@@ -1,0 +1,40 @@
+name: Bug report
+description: Something gets the wrong color, does not fold, or does not install.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A security problem belongs in a private report, not here: see SECURITY.md.
+  - type: dropdown
+    id: variant
+    attributes:
+      label: Plugin or UDL?
+      description: The plugin has its own entry in the Plugins menu, the UDL is listed under Language > User Defined Language.
+      options:
+        - Plugin
+        - UDL
+        - not sure
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What you expected and what you saw instead. A screenshot helps with colors.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Svelte code that shows it
+      description: The fewest lines that still show the problem. Issues are public, so leave out anything private.
+      render: svelte
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: "Version of the plugin or UDL (see CHANGELOG.md) and the first line of Notepad++'s ? > Debug Info..."
+      placeholder: Svelte 0.4.1, Notepad++ v8.9.8 (64-bit), dark mode
+    validations:
+      required: true
