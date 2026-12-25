@@ -1,4 +1,7 @@
-# Svelte for Notepad++
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/banner-dark.png">
+  <img src="docs/banner-light.png" alt="Svelte for Notepad++: the same file, plain at the left and in color at the right">
+</picture>
 
 [![Build](https://github.com/Razluhk/svelteplugin/actions/workflows/plugin.yml/badge.svg)](https://github.com/Razluhk/svelteplugin/actions/workflows/plugin.yml)
 [![Latest release](https://img.shields.io/github/v/release/Razluhk/svelteplugin)](https://github.com/Razluhk/svelteplugin/releases/latest)
@@ -6,11 +9,7 @@
 
 **Notepad++ has no idea what a `.svelte` file is. Let's fix that.** You get Svelte 5 in color, runes and snippets included, light or dark. And you can fold away what's in your way.
 
-| Dark mode | Light mode |
-|---|---|
-| ![A Svelte component in Notepad++ with the plugin, dark mode: script, markup and style each in their own colors](docs/plugin-dark.png) | ![The same component in light mode](docs/plugin-light.png) |
-
-That's the plugin with [`Tip.svelte`](samples/Tip.svelte). Don't want a DLL? There's a UDL too, [it looks like this](docs/UDL.md).
+The picture is [`Tip.svelte`](samples/Tip.svelte) without and with the plugin. Don't want a DLL? There's a UDL too, [it looks like this](docs/UDL.md).
 
 ## Plugin or UDL?
 
@@ -27,6 +26,12 @@ Short answer: take the **plugin**. Go for the **UDL** (User Defined Language) if
 | Notepad++ | 8.4 and up, tested with 8.9.8 | tested with 8.9.8 |
 
 Pick one, not both. If both are there, the UDL wins.
+
+Here's the plugin with a whole file:
+
+| Dark mode | Light mode |
+|---|---|
+| ![A Svelte component in Notepad++ with the plugin, dark mode: script, markup and style each in their own colors](docs/plugin-dark.png) | ![The same component in light mode](docs/plugin-light.png) |
 
 ## Get the plugin
 
